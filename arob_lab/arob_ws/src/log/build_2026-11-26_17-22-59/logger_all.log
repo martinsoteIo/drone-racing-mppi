@@ -1,0 +1,383 @@
+[0.199s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build', '--symlink-install']
+[0.199s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=True, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=28, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=None, packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, mixin_files=None, mixin=None, verb_parser=<colcon_mixin.mixin.mixin_argument.MixinArgumentDecorator object at 0x7e4a8e2b3130>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x7e4a8e2b2bc0>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x7e4a8e2b2bc0>>, mixin_verb=('build',))
+[0.457s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.458s] INFO:colcon.colcon_metadata.package_discovery.colcon_meta:Using configuration from '/root/.colcon/metadata/default/Gazebo.meta'
+[0.459s] INFO:colcon.colcon_metadata.package_discovery.colcon_meta:Using configuration from '/root/.colcon/metadata/default/fastdds.meta'
+[0.459s] INFO:colcon.colcon_metadata.package_discovery.colcon_meta:Using configuration from '/root/.colcon/metadata/default/fastrtps.meta'
+[0.459s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.459s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.460s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.460s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[0.460s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.460s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/root/arob_ws/src'
+[0.460s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.460s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[0.460s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[0.460s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[0.460s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[0.460s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[0.460s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[0.460s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[0.460s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[0.479s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[0.479s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[0.479s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[0.479s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[0.479s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[0.479s] Level 1:colcon.colcon_core.package_identification:_identify(arob_basic_pkg) by extensions ['ignore', 'ignore_ament_install']
+[0.479s] Level 1:colcon.colcon_core.package_identification:_identify(arob_basic_pkg) by extension 'ignore'
+[0.479s] Level 1:colcon.colcon_core.package_identification:_identify(arob_basic_pkg) by extension 'ignore_ament_install'
+[0.479s] Level 1:colcon.colcon_core.package_identification:_identify(arob_basic_pkg) by extensions ['colcon_pkg']
+[0.479s] Level 1:colcon.colcon_core.package_identification:_identify(arob_basic_pkg) by extension 'colcon_pkg'
+[0.479s] Level 1:colcon.colcon_core.package_identification:_identify(arob_basic_pkg) by extensions ['colcon_meta']
+[0.480s] Level 1:colcon.colcon_core.package_identification:_identify(arob_basic_pkg) by extension 'colcon_meta'
+[0.480s] Level 1:colcon.colcon_core.package_identification:_identify(arob_basic_pkg) by extensions ['ros']
+[0.480s] Level 1:colcon.colcon_core.package_identification:_identify(arob_basic_pkg) by extension 'ros'
+[0.484s] DEBUG:colcon.colcon_core.package_identification:Package 'arob_basic_pkg' with type 'ros.ament_cmake' and name 'arob_basic_pkg'
+[0.484s] Level 1:colcon.colcon_core.package_identification:_identify(arob_lab_drones) by extensions ['ignore', 'ignore_ament_install']
+[0.484s] Level 1:colcon.colcon_core.package_identification:_identify(arob_lab_drones) by extension 'ignore'
+[0.484s] Level 1:colcon.colcon_core.package_identification:_identify(arob_lab_drones) by extension 'ignore_ament_install'
+[0.484s] Level 1:colcon.colcon_core.package_identification:_identify(arob_lab_drones) by extensions ['colcon_pkg']
+[0.484s] Level 1:colcon.colcon_core.package_identification:_identify(arob_lab_drones) by extension 'colcon_pkg'
+[0.484s] Level 1:colcon.colcon_core.package_identification:_identify(arob_lab_drones) by extensions ['colcon_meta']
+[0.484s] Level 1:colcon.colcon_core.package_identification:_identify(arob_lab_drones) by extension 'colcon_meta'
+[0.484s] Level 1:colcon.colcon_core.package_identification:_identify(arob_lab_drones) by extensions ['ros']
+[0.484s] Level 1:colcon.colcon_core.package_identification:_identify(arob_lab_drones) by extension 'ros'
+[0.485s] DEBUG:colcon.colcon_core.package_identification:Package 'arob_lab_drones' with type 'ros.ament_python' and name 'arob_lab_drones'
+[0.485s] Level 1:colcon.colcon_core.package_identification:_identify(arob_ros2_lab1_py) by extensions ['ignore', 'ignore_ament_install']
+[0.486s] Level 1:colcon.colcon_core.package_identification:_identify(arob_ros2_lab1_py) by extension 'ignore'
+[0.486s] Level 1:colcon.colcon_core.package_identification:_identify(arob_ros2_lab1_py) by extension 'ignore_ament_install'
+[0.486s] Level 1:colcon.colcon_core.package_identification:_identify(arob_ros2_lab1_py) by extensions ['colcon_pkg']
+[0.486s] Level 1:colcon.colcon_core.package_identification:_identify(arob_ros2_lab1_py) by extension 'colcon_pkg'
+[0.486s] Level 1:colcon.colcon_core.package_identification:_identify(arob_ros2_lab1_py) by extensions ['colcon_meta']
+[0.486s] Level 1:colcon.colcon_core.package_identification:_identify(arob_ros2_lab1_py) by extension 'colcon_meta'
+[0.486s] Level 1:colcon.colcon_core.package_identification:_identify(arob_ros2_lab1_py) by extensions ['ros']
+[0.486s] Level 1:colcon.colcon_core.package_identification:_identify(arob_ros2_lab1_py) by extension 'ros'
+[0.487s] DEBUG:colcon.colcon_core.package_identification:Package 'arob_ros2_lab1_py' with type 'ros.ament_python' and name 'arob_ros2_lab1_py'
+[0.487s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[0.487s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[0.487s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[0.487s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[0.488s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[0.488s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[0.488s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[0.488s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[0.488s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[0.488s] Level 1:colcon.colcon_core.package_identification:_identify(p10_llc_controller) by extensions ['ignore', 'ignore_ament_install']
+[0.488s] Level 1:colcon.colcon_core.package_identification:_identify(p10_llc_controller) by extension 'ignore'
+[0.488s] Level 1:colcon.colcon_core.package_identification:_identify(p10_llc_controller) by extension 'ignore_ament_install'
+[0.488s] Level 1:colcon.colcon_core.package_identification:_identify(p10_llc_controller) by extensions ['colcon_pkg']
+[0.488s] Level 1:colcon.colcon_core.package_identification:_identify(p10_llc_controller) by extension 'colcon_pkg'
+[0.488s] Level 1:colcon.colcon_core.package_identification:_identify(p10_llc_controller) by extensions ['colcon_meta']
+[0.488s] Level 1:colcon.colcon_core.package_identification:_identify(p10_llc_controller) by extension 'colcon_meta'
+[0.489s] Level 1:colcon.colcon_core.package_identification:_identify(p10_llc_controller) by extensions ['ros']
+[0.489s] Level 1:colcon.colcon_core.package_identification:_identify(p10_llc_controller) by extension 'ros'
+[0.490s] DEBUG:colcon.colcon_core.package_identification:Package 'p10_llc_controller' with type 'ros.ament_cmake' and name 'p10_llc_controller'
+[0.490s] Level 1:colcon.colcon_core.package_identification:_identify(rrt_global_planner) by extensions ['ignore', 'ignore_ament_install']
+[0.491s] Level 1:colcon.colcon_core.package_identification:_identify(rrt_global_planner) by extension 'ignore'
+[0.491s] Level 1:colcon.colcon_core.package_identification:_identify(rrt_global_planner) by extension 'ignore_ament_install'
+[0.491s] Level 1:colcon.colcon_core.package_identification:_identify(rrt_global_planner) by extensions ['colcon_pkg']
+[0.491s] Level 1:colcon.colcon_core.package_identification:_identify(rrt_global_planner) by extension 'colcon_pkg'
+[0.491s] Level 1:colcon.colcon_core.package_identification:_identify(rrt_global_planner) by extensions ['colcon_meta']
+[0.491s] Level 1:colcon.colcon_core.package_identification:_identify(rrt_global_planner) by extension 'colcon_meta'
+[0.491s] Level 1:colcon.colcon_core.package_identification:_identify(rrt_global_planner) by extensions ['ros']
+[0.491s] Level 1:colcon.colcon_core.package_identification:_identify(rrt_global_planner) by extension 'ros'
+[0.493s] DEBUG:colcon.colcon_core.package_identification:Package 'rrt_global_planner' with type 'ros.ament_cmake' and name 'rrt_global_planner'
+[0.493s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.493s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[0.493s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[0.493s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.494s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.544s] Level 5:colcon.colcon_core.verb:set package 'arob_basic_pkg' build argument 'cmake_args' from command line to 'None'
+[0.544s] Level 5:colcon.colcon_core.verb:set package 'arob_basic_pkg' build argument 'cmake_target' from command line to 'None'
+[0.544s] Level 5:colcon.colcon_core.verb:set package 'arob_basic_pkg' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.544s] Level 5:colcon.colcon_core.verb:set package 'arob_basic_pkg' build argument 'cmake_clean_cache' from command line to 'False'
+[0.544s] Level 5:colcon.colcon_core.verb:set package 'arob_basic_pkg' build argument 'cmake_clean_first' from command line to 'False'
+[0.544s] Level 5:colcon.colcon_core.verb:set package 'arob_basic_pkg' build argument 'cmake_force_configure' from command line to 'False'
+[0.544s] Level 5:colcon.colcon_core.verb:set package 'arob_basic_pkg' build argument 'ament_cmake_args' from command line to 'None'
+[0.544s] Level 5:colcon.colcon_core.verb:set package 'arob_basic_pkg' build argument 'catkin_cmake_args' from command line to 'None'
+[0.544s] Level 5:colcon.colcon_core.verb:set package 'arob_basic_pkg' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.544s] DEBUG:colcon.colcon_core.verb:Building package 'arob_basic_pkg' with the following arguments: {'ament_cmake_args': None, 'build_base': '/root/arob_ws/src/build/arob_basic_pkg', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/root/arob_ws/src/install/arob_basic_pkg', 'merge_install': False, 'path': '/root/arob_ws/src/arob_basic_pkg', 'symlink_install': True, 'test_result_base': None}
+[0.545s] Level 5:colcon.colcon_core.verb:set package 'arob_lab_drones' build argument 'cmake_args' from command line to 'None'
+[0.545s] Level 5:colcon.colcon_core.verb:set package 'arob_lab_drones' build argument 'cmake_target' from command line to 'None'
+[0.545s] Level 5:colcon.colcon_core.verb:set package 'arob_lab_drones' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.545s] Level 5:colcon.colcon_core.verb:set package 'arob_lab_drones' build argument 'cmake_clean_cache' from command line to 'False'
+[0.545s] Level 5:colcon.colcon_core.verb:set package 'arob_lab_drones' build argument 'cmake_clean_first' from command line to 'False'
+[0.545s] Level 5:colcon.colcon_core.verb:set package 'arob_lab_drones' build argument 'cmake_force_configure' from command line to 'False'
+[0.545s] Level 5:colcon.colcon_core.verb:set package 'arob_lab_drones' build argument 'ament_cmake_args' from command line to 'None'
+[0.545s] Level 5:colcon.colcon_core.verb:set package 'arob_lab_drones' build argument 'catkin_cmake_args' from command line to 'None'
+[0.545s] Level 5:colcon.colcon_core.verb:set package 'arob_lab_drones' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.545s] DEBUG:colcon.colcon_core.verb:Building package 'arob_lab_drones' with the following arguments: {'ament_cmake_args': None, 'build_base': '/root/arob_ws/src/build/arob_lab_drones', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/root/arob_ws/src/install/arob_lab_drones', 'merge_install': False, 'path': '/root/arob_ws/src/arob_lab_drones', 'symlink_install': True, 'test_result_base': None}
+[0.546s] Level 5:colcon.colcon_core.verb:set package 'arob_ros2_lab1_py' build argument 'cmake_args' from command line to 'None'
+[0.546s] Level 5:colcon.colcon_core.verb:set package 'arob_ros2_lab1_py' build argument 'cmake_target' from command line to 'None'
+[0.546s] Level 5:colcon.colcon_core.verb:set package 'arob_ros2_lab1_py' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.546s] Level 5:colcon.colcon_core.verb:set package 'arob_ros2_lab1_py' build argument 'cmake_clean_cache' from command line to 'False'
+[0.546s] Level 5:colcon.colcon_core.verb:set package 'arob_ros2_lab1_py' build argument 'cmake_clean_first' from command line to 'False'
+[0.546s] Level 5:colcon.colcon_core.verb:set package 'arob_ros2_lab1_py' build argument 'cmake_force_configure' from command line to 'False'
+[0.546s] Level 5:colcon.colcon_core.verb:set package 'arob_ros2_lab1_py' build argument 'ament_cmake_args' from command line to 'None'
+[0.546s] Level 5:colcon.colcon_core.verb:set package 'arob_ros2_lab1_py' build argument 'catkin_cmake_args' from command line to 'None'
+[0.546s] Level 5:colcon.colcon_core.verb:set package 'arob_ros2_lab1_py' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.546s] DEBUG:colcon.colcon_core.verb:Building package 'arob_ros2_lab1_py' with the following arguments: {'ament_cmake_args': None, 'build_base': '/root/arob_ws/src/build/arob_ros2_lab1_py', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/root/arob_ws/src/install/arob_ros2_lab1_py', 'merge_install': False, 'path': '/root/arob_ws/src/arob_ros2_lab1_py', 'symlink_install': True, 'test_result_base': None}
+[0.547s] Level 5:colcon.colcon_core.verb:set package 'p10_llc_controller' build argument 'cmake_args' from command line to 'None'
+[0.547s] Level 5:colcon.colcon_core.verb:set package 'p10_llc_controller' build argument 'cmake_target' from command line to 'None'
+[0.547s] Level 5:colcon.colcon_core.verb:set package 'p10_llc_controller' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.547s] Level 5:colcon.colcon_core.verb:set package 'p10_llc_controller' build argument 'cmake_clean_cache' from command line to 'False'
+[0.547s] Level 5:colcon.colcon_core.verb:set package 'p10_llc_controller' build argument 'cmake_clean_first' from command line to 'False'
+[0.547s] Level 5:colcon.colcon_core.verb:set package 'p10_llc_controller' build argument 'cmake_force_configure' from command line to 'False'
+[0.547s] Level 5:colcon.colcon_core.verb:set package 'p10_llc_controller' build argument 'ament_cmake_args' from command line to 'None'
+[0.547s] Level 5:colcon.colcon_core.verb:set package 'p10_llc_controller' build argument 'catkin_cmake_args' from command line to 'None'
+[0.547s] Level 5:colcon.colcon_core.verb:set package 'p10_llc_controller' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.547s] DEBUG:colcon.colcon_core.verb:Building package 'p10_llc_controller' with the following arguments: {'ament_cmake_args': None, 'build_base': '/root/arob_ws/src/build/p10_llc_controller', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/root/arob_ws/src/install/p10_llc_controller', 'merge_install': False, 'path': '/root/arob_ws/src/p10_llc_controller', 'symlink_install': True, 'test_result_base': None}
+[0.548s] Level 5:colcon.colcon_core.verb:set package 'rrt_global_planner' build argument 'cmake_args' from command line to 'None'
+[0.548s] Level 5:colcon.colcon_core.verb:set package 'rrt_global_planner' build argument 'cmake_target' from command line to 'None'
+[0.548s] Level 5:colcon.colcon_core.verb:set package 'rrt_global_planner' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.548s] Level 5:colcon.colcon_core.verb:set package 'rrt_global_planner' build argument 'cmake_clean_cache' from command line to 'False'
+[0.548s] Level 5:colcon.colcon_core.verb:set package 'rrt_global_planner' build argument 'cmake_clean_first' from command line to 'False'
+[0.548s] Level 5:colcon.colcon_core.verb:set package 'rrt_global_planner' build argument 'cmake_force_configure' from command line to 'False'
+[0.548s] Level 5:colcon.colcon_core.verb:set package 'rrt_global_planner' build argument 'ament_cmake_args' from command line to 'None'
+[0.548s] Level 5:colcon.colcon_core.verb:set package 'rrt_global_planner' build argument 'catkin_cmake_args' from command line to 'None'
+[0.548s] Level 5:colcon.colcon_core.verb:set package 'rrt_global_planner' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.548s] DEBUG:colcon.colcon_core.verb:Building package 'rrt_global_planner' with the following arguments: {'ament_cmake_args': None, 'build_base': '/root/arob_ws/src/build/rrt_global_planner', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/root/arob_ws/src/install/rrt_global_planner', 'merge_install': False, 'path': '/root/arob_ws/src/rrt_global_planner', 'symlink_install': True, 'test_result_base': None}
+[0.548s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.550s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.551s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/root/arob_ws/src/arob_basic_pkg' with build type 'ament_cmake'
+[0.551s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/root/arob_ws/src/arob_basic_pkg'
+[0.554s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.555s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.555s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.563s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/root/arob_ws/src/arob_lab_drones' with build type 'ament_python'
+[0.564s] Level 1:colcon.colcon_core.shell:create_environment_hook('arob_lab_drones', 'ament_prefix_path')
+[0.564s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/install/arob_lab_drones/share/arob_lab_drones/hook/ament_prefix_path.ps1'
+[0.565s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/root/arob_ws/src/install/arob_lab_drones/share/arob_lab_drones/hook/ament_prefix_path.dsv'
+[0.566s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/install/arob_lab_drones/share/arob_lab_drones/hook/ament_prefix_path.sh'
+[0.567s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.567s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.574s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/root/arob_ws/src/arob_ros2_lab1_py' with build type 'ament_python'
+[0.574s] Level 1:colcon.colcon_core.shell:create_environment_hook('arob_ros2_lab1_py', 'ament_prefix_path')
+[0.575s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/install/arob_ros2_lab1_py/share/arob_ros2_lab1_py/hook/ament_prefix_path.ps1'
+[0.576s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/root/arob_ws/src/install/arob_ros2_lab1_py/share/arob_ros2_lab1_py/hook/ament_prefix_path.dsv'
+[0.576s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/install/arob_ros2_lab1_py/share/arob_ros2_lab1_py/hook/ament_prefix_path.sh'
+[0.577s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.577s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.584s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/root/arob_ws/src/p10_llc_controller' with build type 'ament_cmake'
+[0.584s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/root/arob_ws/src/p10_llc_controller'
+[0.584s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.584s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.591s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/root/arob_ws/src/rrt_global_planner' with build type 'ament_cmake'
+[0.591s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/root/arob_ws/src/rrt_global_planner'
+[0.591s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.591s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.606s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/root/arob_ws/src/build/arob_basic_pkg': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/arob_ws/src/install/arob_ros2_lab1_py:/root/arob_ws/src/install/arob_lab_drones:/root/arob_ws/install/arob_ros2_lab1_py:/root/arob_ws/install/arob_lab_drones:/opt/ros/humble /usr/bin/cmake --build /root/arob_ws/src/build/arob_basic_pkg -- -j28 -l28
+[1.038s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/root/arob_ws/src/arob_lab_drones'
+[1.038s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.039s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.456s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/root/arob_ws/src/arob_ros2_lab1_py'
+[1.456s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.456s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.473s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/root/arob_ws/src/build/p10_llc_controller': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/arob_ws/src/install/arob_ros2_lab1_py:/root/arob_ws/src/install/arob_lab_drones:/root/arob_ws/install/arob_ros2_lab1_py:/root/arob_ws/install/arob_lab_drones:/opt/ros/humble /usr/bin/cmake --build /root/arob_ws/src/build/p10_llc_controller -- -j28 -l28
+[1.485s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/root/arob_ws/src/build/rrt_global_planner': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/arob_ws/src/install/arob_ros2_lab1_py:/root/arob_ws/src/install/arob_lab_drones:/root/arob_ws/install/arob_ros2_lab1_py:/root/arob_ws/install/arob_lab_drones:/opt/ros/humble /usr/bin/cmake --build /root/arob_ws/src/build/rrt_global_planner -- -j28 -l28
+[1.490s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/root/arob_ws/src/build/arob_basic_pkg' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/arob_ws/src/install/arob_ros2_lab1_py:/root/arob_ws/src/install/arob_lab_drones:/root/arob_ws/install/arob_ros2_lab1_py:/root/arob_ws/install/arob_lab_drones:/opt/ros/humble /usr/bin/cmake --build /root/arob_ws/src/build/arob_basic_pkg -- -j28 -l28
+[1.509s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/root/arob_ws/src/build/arob_basic_pkg': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/arob_ws/src/install/arob_ros2_lab1_py:/root/arob_ws/src/install/arob_lab_drones:/root/arob_ws/install/arob_ros2_lab1_py:/root/arob_ws/install/arob_lab_drones:/opt/ros/humble /usr/bin/cmake --install /root/arob_ws/src/build/arob_basic_pkg
+[1.619s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/root/arob_ws/src/build/p10_llc_controller' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/arob_ws/src/install/arob_ros2_lab1_py:/root/arob_ws/src/install/arob_lab_drones:/root/arob_ws/install/arob_ros2_lab1_py:/root/arob_ws/install/arob_lab_drones:/opt/ros/humble /usr/bin/cmake --build /root/arob_ws/src/build/p10_llc_controller -- -j28 -l28
+[1.623s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/root/arob_ws/src/build/p10_llc_controller': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/arob_ws/src/install/arob_ros2_lab1_py:/root/arob_ws/src/install/arob_lab_drones:/root/arob_ws/install/arob_ros2_lab1_py:/root/arob_ws/install/arob_lab_drones:/opt/ros/humble /usr/bin/cmake --install /root/arob_ws/src/build/p10_llc_controller
+[1.818s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(arob_basic_pkg)
+[1.819s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/root/arob_ws/src/build/arob_basic_pkg' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/arob_ws/src/install/arob_ros2_lab1_py:/root/arob_ws/src/install/arob_lab_drones:/root/arob_ws/install/arob_ros2_lab1_py:/root/arob_ws/install/arob_lab_drones:/opt/ros/humble /usr/bin/cmake --install /root/arob_ws/src/build/arob_basic_pkg
+[1.823s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/arob_basic_pkg' for CMake module files
+[1.825s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/arob_basic_pkg' for CMake config files
+[1.825s] Level 1:colcon.colcon_core.shell:create_environment_hook('arob_basic_pkg', 'cmake_prefix_path')
+[1.826s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/hook/cmake_prefix_path.ps1'
+[1.827s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/hook/cmake_prefix_path.dsv'
+[1.827s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/hook/cmake_prefix_path.sh'
+[1.828s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/arob_basic_pkg/lib'
+[1.828s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/arob_basic_pkg/bin'
+[1.828s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/arob_basic_pkg/lib/pkgconfig/arob_basic_pkg.pc'
+[1.829s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/arob_basic_pkg/lib/python3.10/site-packages'
+[1.829s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/arob_basic_pkg/bin'
+[1.830s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/package.ps1'
+[1.832s] INFO:colcon.colcon_core.shell:Creating package descriptor '/root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/package.dsv'
+[1.832s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/package.sh'
+[1.833s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/package.bash'
+[1.834s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/package.zsh'
+[1.835s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/root/arob_ws/src/install/arob_basic_pkg/share/colcon-core/packages/arob_basic_pkg)
+[1.836s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(arob_basic_pkg)
+[1.837s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/arob_basic_pkg' for CMake module files
+[1.837s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/arob_basic_pkg' for CMake config files
+[1.838s] Level 1:colcon.colcon_core.shell:create_environment_hook('arob_basic_pkg', 'cmake_prefix_path')
+[1.838s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/hook/cmake_prefix_path.ps1'
+[1.840s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/hook/cmake_prefix_path.dsv'
+[1.840s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/hook/cmake_prefix_path.sh'
+[1.841s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/arob_basic_pkg/lib'
+[1.841s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/arob_basic_pkg/bin'
+[1.841s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/arob_basic_pkg/lib/pkgconfig/arob_basic_pkg.pc'
+[1.842s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/arob_basic_pkg/lib/python3.10/site-packages'
+[1.842s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/arob_basic_pkg/bin'
+[1.843s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/package.ps1'
+[1.844s] INFO:colcon.colcon_core.shell:Creating package descriptor '/root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/package.dsv'
+[1.844s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/package.sh'
+[1.845s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/package.bash'
+[1.845s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/package.zsh'
+[1.846s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/root/arob_ws/src/install/arob_basic_pkg/share/colcon-core/packages/arob_basic_pkg)
+[2.014s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(p10_llc_controller)
+[2.015s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/p10_llc_controller' for CMake module files
+[2.016s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/root/arob_ws/src/build/p10_llc_controller' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/arob_ws/src/install/arob_ros2_lab1_py:/root/arob_ws/src/install/arob_lab_drones:/root/arob_ws/install/arob_ros2_lab1_py:/root/arob_ws/install/arob_lab_drones:/opt/ros/humble /usr/bin/cmake --install /root/arob_ws/src/build/p10_llc_controller
+[2.017s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/p10_llc_controller' for CMake config files
+[2.018s] Level 1:colcon.colcon_core.shell:create_environment_hook('p10_llc_controller', 'cmake_prefix_path')
+[2.018s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/hook/cmake_prefix_path.ps1'
+[2.019s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/hook/cmake_prefix_path.dsv'
+[2.019s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/hook/cmake_prefix_path.sh'
+[2.020s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/p10_llc_controller/lib'
+[2.020s] Level 1:colcon.colcon_core.shell:create_environment_hook('p10_llc_controller', 'ld_library_path_lib')
+[2.020s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/hook/ld_library_path_lib.ps1'
+[2.021s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/hook/ld_library_path_lib.dsv'
+[2.021s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/hook/ld_library_path_lib.sh'
+[2.022s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/p10_llc_controller/bin'
+[2.022s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/p10_llc_controller/lib/pkgconfig/p10_llc_controller.pc'
+[2.022s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/p10_llc_controller/lib/python3.10/site-packages'
+[2.023s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/p10_llc_controller/bin'
+[2.023s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/package.ps1'
+[2.024s] INFO:colcon.colcon_core.shell:Creating package descriptor '/root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/package.dsv'
+[2.025s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/package.sh'
+[2.025s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/package.bash'
+[2.026s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/package.zsh'
+[2.026s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/root/arob_ws/src/install/p10_llc_controller/share/colcon-core/packages/p10_llc_controller)
+[2.027s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(p10_llc_controller)
+[2.027s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/p10_llc_controller' for CMake module files
+[2.028s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/p10_llc_controller' for CMake config files
+[2.029s] Level 1:colcon.colcon_core.shell:create_environment_hook('p10_llc_controller', 'cmake_prefix_path')
+[2.029s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/hook/cmake_prefix_path.ps1'
+[2.029s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/hook/cmake_prefix_path.dsv'
+[2.030s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/hook/cmake_prefix_path.sh'
+[2.031s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/p10_llc_controller/lib'
+[2.031s] Level 1:colcon.colcon_core.shell:create_environment_hook('p10_llc_controller', 'ld_library_path_lib')
+[2.031s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/hook/ld_library_path_lib.ps1'
+[2.032s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/hook/ld_library_path_lib.dsv'
+[2.032s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/hook/ld_library_path_lib.sh'
+[2.032s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/p10_llc_controller/bin'
+[2.033s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/p10_llc_controller/lib/pkgconfig/p10_llc_controller.pc'
+[2.033s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/p10_llc_controller/lib/python3.10/site-packages'
+[2.033s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/p10_llc_controller/bin'
+[2.034s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/package.ps1'
+[2.035s] INFO:colcon.colcon_core.shell:Creating package descriptor '/root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/package.dsv'
+[2.036s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/package.sh'
+[2.036s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/package.bash'
+[2.037s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/package.zsh'
+[2.038s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/root/arob_ws/src/install/p10_llc_controller/share/colcon-core/packages/p10_llc_controller)
+[2.057s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools commands: alias, build_ext, upload_docs, update_catalog, bdist, bdist_dumb, setopt, easy_install, dist_info, develop, build_scripts, bdist_rpm, compile_catalog, test, extract_messages, install_headers, egg_info, install_egg_info, init_catalog, build_clib, symlink_data, install_lib, build_py, clean, install_data, build, install, saveopts, sdist, upload, check, register, install_scripts, bdist_egg, bdist_wheel, rotate
+[2.192s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools commands: alias, build_ext, upload_docs, update_catalog, bdist, bdist_dumb, setopt, easy_install, dist_info, develop, build_scripts, bdist_rpm, compile_catalog, test, extract_messages, install_headers, egg_info, install_egg_info, init_catalog, build_clib, symlink_data, install_lib, build_py, clean, install_data, build, install, saveopts, sdist, upload, check, register, install_scripts, bdist_egg, bdist_wheel, rotate
+[2.508s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools 'develop' options: --no-user-cfg, --prefix, --zip-ok, --script-dir, --uninstall, --site-dirs, --build-directory, --dry-run, --no-deps, --egg-path, --quiet, --editable, --force-installation-into-system-dir, --version, --help, --always-unzip, --record, --verbose, --install-dir, --install-layout, --exclude-scripts, --user, --local-snapshots-ok, --allow-hosts, --no-find-links, --upgrade, --optimize, --multi-version, --index-url, --always-copy, --find-links
+[2.512s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/root/arob_ws/src/build/arob_ros2_lab1_py': PYTHONPATH=/root/arob_ws/src/build/arob_ros2_lab1_py/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/root/arob_ws/src/install/arob_ros2_lab1_py/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /root/arob_ws/src/build/arob_ros2_lab1_py/build --no-deps symlink_data
+[2.640s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools 'develop' options: --no-user-cfg, --prefix, --zip-ok, --script-dir, --uninstall, --site-dirs, --build-directory, --dry-run, --no-deps, --egg-path, --quiet, --editable, --force-installation-into-system-dir, --version, --help, --always-unzip, --record, --verbose, --install-dir, --install-layout, --exclude-scripts, --user, --local-snapshots-ok, --allow-hosts, --no-find-links, --upgrade, --optimize, --multi-version, --index-url, --always-copy, --find-links
+[2.644s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/root/arob_ws/src/build/arob_lab_drones': PYTHONPATH=/root/arob_ws/src/build/arob_lab_drones/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/root/arob_ws/src/install/arob_lab_drones/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /root/arob_ws/src/build/arob_lab_drones/build --no-deps symlink_data
+[3.227s] Level 1:colcon.colcon_core.shell:create_environment_hook('arob_ros2_lab1_py', 'pythonpath_develop')
+[3.228s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/build/arob_ros2_lab1_py/share/arob_ros2_lab1_py/hook/pythonpath_develop.ps1'
+[3.229s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/root/arob_ws/src/build/arob_ros2_lab1_py' returned '0': PYTHONPATH=/root/arob_ws/src/build/arob_ros2_lab1_py/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/root/arob_ws/src/install/arob_ros2_lab1_py/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /root/arob_ws/src/build/arob_ros2_lab1_py/build --no-deps symlink_data
+[3.230s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/root/arob_ws/src/build/arob_ros2_lab1_py/share/arob_ros2_lab1_py/hook/pythonpath_develop.dsv'
+[3.230s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/build/arob_ros2_lab1_py/share/arob_ros2_lab1_py/hook/pythonpath_develop.sh'
+[3.231s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/arob_ros2_lab1_py' for CMake module files
+[3.232s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/arob_ros2_lab1_py' for CMake config files
+[3.232s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/arob_ros2_lab1_py/lib'
+[3.232s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/arob_ros2_lab1_py/bin'
+[3.232s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/arob_ros2_lab1_py/lib/pkgconfig/arob_ros2_lab1_py.pc'
+[3.233s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/arob_ros2_lab1_py/lib/python3.10/site-packages'
+[3.233s] Level 1:colcon.colcon_core.shell:create_environment_hook('arob_ros2_lab1_py', 'pythonpath')
+[3.233s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/install/arob_ros2_lab1_py/share/arob_ros2_lab1_py/hook/pythonpath.ps1'
+[3.234s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/root/arob_ws/src/install/arob_ros2_lab1_py/share/arob_ros2_lab1_py/hook/pythonpath.dsv'
+[3.234s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/install/arob_ros2_lab1_py/share/arob_ros2_lab1_py/hook/pythonpath.sh'
+[3.235s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/arob_ros2_lab1_py/bin'
+[3.235s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(arob_ros2_lab1_py)
+[3.236s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/arob_ros2_lab1_py/share/arob_ros2_lab1_py/package.ps1'
+[3.237s] INFO:colcon.colcon_core.shell:Creating package descriptor '/root/arob_ws/src/install/arob_ros2_lab1_py/share/arob_ros2_lab1_py/package.dsv'
+[3.237s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/arob_ros2_lab1_py/share/arob_ros2_lab1_py/package.sh'
+[3.238s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/arob_ros2_lab1_py/share/arob_ros2_lab1_py/package.bash'
+[3.238s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/arob_ros2_lab1_py/share/arob_ros2_lab1_py/package.zsh'
+[3.239s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/root/arob_ws/src/install/arob_ros2_lab1_py/share/colcon-core/packages/arob_ros2_lab1_py)
+[3.369s] Level 1:colcon.colcon_core.shell:create_environment_hook('arob_lab_drones', 'pythonpath_develop')
+[3.369s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/build/arob_lab_drones/share/arob_lab_drones/hook/pythonpath_develop.ps1'
+[3.370s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/root/arob_ws/src/build/arob_lab_drones' returned '0': PYTHONPATH=/root/arob_ws/src/build/arob_lab_drones/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/root/arob_ws/src/install/arob_lab_drones/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /root/arob_ws/src/build/arob_lab_drones/build --no-deps symlink_data
+[3.371s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/root/arob_ws/src/build/arob_lab_drones/share/arob_lab_drones/hook/pythonpath_develop.dsv'
+[3.371s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/build/arob_lab_drones/share/arob_lab_drones/hook/pythonpath_develop.sh'
+[3.372s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/arob_lab_drones' for CMake module files
+[3.373s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/arob_lab_drones' for CMake config files
+[3.373s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/arob_lab_drones/lib'
+[3.373s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/arob_lab_drones/bin'
+[3.373s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/arob_lab_drones/lib/pkgconfig/arob_lab_drones.pc'
+[3.374s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/arob_lab_drones/lib/python3.10/site-packages'
+[3.374s] Level 1:colcon.colcon_core.shell:create_environment_hook('arob_lab_drones', 'pythonpath')
+[3.374s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/install/arob_lab_drones/share/arob_lab_drones/hook/pythonpath.ps1'
+[3.375s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/root/arob_ws/src/install/arob_lab_drones/share/arob_lab_drones/hook/pythonpath.dsv'
+[3.375s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/install/arob_lab_drones/share/arob_lab_drones/hook/pythonpath.sh'
+[3.376s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/arob_lab_drones/bin'
+[3.377s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(arob_lab_drones)
+[3.377s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/arob_lab_drones/share/arob_lab_drones/package.ps1'
+[3.378s] INFO:colcon.colcon_core.shell:Creating package descriptor '/root/arob_ws/src/install/arob_lab_drones/share/arob_lab_drones/package.dsv'
+[3.379s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/arob_lab_drones/share/arob_lab_drones/package.sh'
+[3.380s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/arob_lab_drones/share/arob_lab_drones/package.bash'
+[3.380s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/arob_lab_drones/share/arob_lab_drones/package.zsh'
+[3.381s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/root/arob_ws/src/install/arob_lab_drones/share/colcon-core/packages/arob_lab_drones)
+[10.920s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/root/arob_ws/src/build/rrt_global_planner' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/arob_ws/src/install/arob_ros2_lab1_py:/root/arob_ws/src/install/arob_lab_drones:/root/arob_ws/install/arob_ros2_lab1_py:/root/arob_ws/install/arob_lab_drones:/opt/ros/humble /usr/bin/cmake --build /root/arob_ws/src/build/rrt_global_planner -- -j28 -l28
+[10.922s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/root/arob_ws/src/build/rrt_global_planner': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/arob_ws/src/install/arob_ros2_lab1_py:/root/arob_ws/src/install/arob_lab_drones:/root/arob_ws/install/arob_ros2_lab1_py:/root/arob_ws/install/arob_lab_drones:/opt/ros/humble /usr/bin/cmake --install /root/arob_ws/src/build/rrt_global_planner
+[11.233s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(rrt_global_planner)
+[11.233s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/rrt_global_planner' for CMake module files
+[11.234s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/root/arob_ws/src/build/rrt_global_planner' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/arob_ws/src/install/arob_ros2_lab1_py:/root/arob_ws/src/install/arob_lab_drones:/root/arob_ws/install/arob_ros2_lab1_py:/root/arob_ws/install/arob_lab_drones:/opt/ros/humble /usr/bin/cmake --install /root/arob_ws/src/build/rrt_global_planner
+[11.235s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/rrt_global_planner' for CMake config files
+[11.236s] Level 1:colcon.colcon_core.shell:create_environment_hook('rrt_global_planner', 'cmake_prefix_path')
+[11.236s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/hook/cmake_prefix_path.ps1'
+[11.237s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/hook/cmake_prefix_path.dsv'
+[11.238s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/hook/cmake_prefix_path.sh'
+[11.238s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/rrt_global_planner/lib'
+[11.238s] Level 1:colcon.colcon_core.shell:create_environment_hook('rrt_global_planner', 'ld_library_path_lib')
+[11.239s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/hook/ld_library_path_lib.ps1'
+[11.239s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/hook/ld_library_path_lib.dsv'
+[11.240s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/hook/ld_library_path_lib.sh'
+[11.240s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/rrt_global_planner/bin'
+[11.240s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/rrt_global_planner/lib/pkgconfig/rrt_global_planner.pc'
+[11.240s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/rrt_global_planner/lib/python3.10/site-packages'
+[11.241s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/rrt_global_planner/bin'
+[11.241s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/package.ps1'
+[11.242s] INFO:colcon.colcon_core.shell:Creating package descriptor '/root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/package.dsv'
+[11.242s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/package.sh'
+[11.243s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/package.bash'
+[11.244s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/package.zsh'
+[11.244s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/root/arob_ws/src/install/rrt_global_planner/share/colcon-core/packages/rrt_global_planner)
+[11.245s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(rrt_global_planner)
+[11.245s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/rrt_global_planner' for CMake module files
+[11.245s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/rrt_global_planner' for CMake config files
+[11.246s] Level 1:colcon.colcon_core.shell:create_environment_hook('rrt_global_planner', 'cmake_prefix_path')
+[11.246s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/hook/cmake_prefix_path.ps1'
+[11.247s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/hook/cmake_prefix_path.dsv'
+[11.247s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/hook/cmake_prefix_path.sh'
+[11.248s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/rrt_global_planner/lib'
+[11.248s] Level 1:colcon.colcon_core.shell:create_environment_hook('rrt_global_planner', 'ld_library_path_lib')
+[11.248s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/hook/ld_library_path_lib.ps1'
+[11.248s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/hook/ld_library_path_lib.dsv'
+[11.249s] INFO:colcon.colcon_core.shell:Creating environment hook '/root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/hook/ld_library_path_lib.sh'
+[11.249s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/rrt_global_planner/bin'
+[11.249s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/rrt_global_planner/lib/pkgconfig/rrt_global_planner.pc'
+[11.249s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/rrt_global_planner/lib/python3.10/site-packages'
+[11.250s] Level 1:colcon.colcon_core.environment:checking '/root/arob_ws/src/install/rrt_global_planner/bin'
+[11.250s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/package.ps1'
+[11.251s] INFO:colcon.colcon_core.shell:Creating package descriptor '/root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/package.dsv'
+[11.252s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/package.sh'
+[11.252s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/package.bash'
+[11.252s] INFO:colcon.colcon_core.shell:Creating package script '/root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/package.zsh'
+[11.253s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/root/arob_ws/src/install/rrt_global_planner/share/colcon-core/packages/rrt_global_planner)
+[11.253s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[11.253s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[11.254s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[11.254s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[11.260s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.notify_send': Could not find 'notify-send'
+[11.261s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[11.261s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[11.261s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[11.264s] DEBUG:colcon.colcon_notification.desktop_notification.notify2:Failed to initialize notify2: org.freedesktop.DBus.Error.Spawn.ExecFailed: /usr/bin/dbus-launch terminated abnormally without any error message
+[11.264s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[11.265s] INFO:colcon.colcon_core.shell:Creating prefix script '/root/arob_ws/src/install/local_setup.ps1'
+[11.266s] INFO:colcon.colcon_core.shell:Creating prefix util module '/root/arob_ws/src/install/_local_setup_util_ps1.py'
+[11.268s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/root/arob_ws/src/install/setup.ps1'
+[11.270s] INFO:colcon.colcon_core.shell:Creating prefix script '/root/arob_ws/src/install/local_setup.sh'
+[11.271s] INFO:colcon.colcon_core.shell:Creating prefix util module '/root/arob_ws/src/install/_local_setup_util_sh.py'
+[11.271s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/root/arob_ws/src/install/setup.sh'
+[11.273s] INFO:colcon.colcon_core.shell:Creating prefix script '/root/arob_ws/src/install/local_setup.bash'
+[11.273s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/root/arob_ws/src/install/setup.bash'
+[11.275s] INFO:colcon.colcon_core.shell:Creating prefix script '/root/arob_ws/src/install/local_setup.zsh'
+[11.275s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/root/arob_ws/src/install/setup.zsh'

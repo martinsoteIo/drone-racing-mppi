@@ -1,0 +1,22 @@
+running develop
+running egg_info
+creating arob_lab_drones.egg-info
+writing arob_lab_drones.egg-info/PKG-INFO
+writing dependency_links to arob_lab_drones.egg-info/dependency_links.txt
+writing entry points to arob_lab_drones.egg-info/entry_points.txt
+writing requirements to arob_lab_drones.egg-info/requires.txt
+writing top-level names to arob_lab_drones.egg-info/top_level.txt
+writing manifest file 'arob_lab_drones.egg-info/SOURCES.txt'
+reading manifest file 'arob_lab_drones.egg-info/SOURCES.txt'
+writing manifest file 'arob_lab_drones.egg-info/SOURCES.txt'
+running build_ext
+Creating /root/arob_ws/src/arob_lab_drones/install/arob_lab_drones/lib/python3.10/site-packages/arob-lab-drones.egg-link (link to .)
+Installing drone_race script to /root/arob_ws/src/arob_lab_drones/install/arob_lab_drones/lib/arob_lab_drones
+
+Installed /root/arob_ws/src/arob_lab_drones/build/arob_lab_drones
+running symlink_data
+creating /root/arob_ws/src/arob_lab_drones/install/arob_lab_drones/share/ament_index
+creating /root/arob_ws/src/arob_lab_drones/install/arob_lab_drones/share/ament_index/resource_index
+creating /root/arob_ws/src/arob_lab_drones/install/arob_lab_drones/share/ament_index/resource_index/packages
+symbolically linking /root/arob_ws/src/arob_lab_drones/build/arob_lab_drones/resource/arob_lab_drones -> /root/arob_ws/src/arob_lab_drones/install/arob_lab_drones/share/ament_index/resource_index/packages
+symbolically linking /root/arob_ws/src/arob_lab_drones/build/arob_lab_drones/package.xml -> /root/arob_ws/src/arob_lab_drones/install/arob_lab_drones/share/arob_lab_drones

@@ -1,0 +1,1 @@
+/root/arob_ws/src/build/rrt_global_planner/ament_cmake_environment_hooks/local_setup.zsh

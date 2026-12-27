@@ -1,0 +1,15 @@
+package.xml
+setup.cfg
+setup.py
+arob_lab_drones/__init__.py
+arob_lab_drones/drone_race.py
+arob_lab_drones/drone_race_rob.py
+arob_lab_drones/trajectory_generator.py
+arob_lab_drones.egg-info/PKG-INFO
+arob_lab_drones.egg-info/SOURCES.txt
+arob_lab_drones.egg-info/dependency_links.txt
+arob_lab_drones.egg-info/entry_points.txt
+arob_lab_drones.egg-info/requires.txt
+arob_lab_drones.egg-info/top_level.txt
+arob_lab_drones.egg-info/zip-safe
+resource/arob_lab_drones

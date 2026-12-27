@@ -1,0 +1,11 @@
+/root/arob_ws/src/build/arob_basic_pkg/CMakeFiles/uninstall.dir
+/root/arob_ws/src/build/arob_basic_pkg/CMakeFiles/arob_basic_pkg_uninstall.dir
+/root/arob_ws/src/build/arob_basic_pkg/CMakeFiles/talker.dir
+/root/arob_ws/src/build/arob_basic_pkg/CMakeFiles/listener.dir
+/root/arob_ws/src/build/arob_basic_pkg/CMakeFiles/test.dir
+/root/arob_ws/src/build/arob_basic_pkg/CMakeFiles/edit_cache.dir
+/root/arob_ws/src/build/arob_basic_pkg/CMakeFiles/rebuild_cache.dir
+/root/arob_ws/src/build/arob_basic_pkg/CMakeFiles/list_install_components.dir
+/root/arob_ws/src/build/arob_basic_pkg/CMakeFiles/install.dir
+/root/arob_ws/src/build/arob_basic_pkg/CMakeFiles/install/local.dir
+/root/arob_ws/src/build/arob_basic_pkg/CMakeFiles/install/strip.dir

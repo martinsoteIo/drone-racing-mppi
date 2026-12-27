@@ -1,0 +1,28 @@
+[35m[1mConsolidate compiler generated dependencies of target p10_llc_controller[0m
+[100%] Built target p10_llc_controller
+-- Install configuration: "Release"
+-- Execute custom install script
+-- Symlinking: /root/arob_ws/src/install/p10_llc_controller/lib/libp10_llc_controller.so
+-- Symlinking: /root/arob_ws/src/install/p10_llc_controller/include//AROB_lab4/llc_controller.hpp
+-- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/environment/library_path.sh
+-- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/environment/library_path.dsv
+-- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller//p10_llc_controller.xml
+-- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/ament_index/resource_index/package_run_dependencies/p10_llc_controller
+-- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/ament_index/resource_index/parent_prefix_path/p10_llc_controller
+-- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/environment/ament_prefix_path.sh
+-- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/environment/ament_prefix_path.dsv
+-- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/environment/path.sh
+-- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/environment/path.dsv
+-- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/local_setup.bash
+-- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/local_setup.sh
+-- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/local_setup.zsh
+-- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/local_setup.dsv
+-- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/package.dsv
+-- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/ament_index/resource_index/packages/p10_llc_controller
+-- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/ament_index/resource_index/nav2_core__pluginlib__plugin/p10_llc_controller
+-- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/cmake/ament_cmake_export_include_directories-extras.cmake
+-- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/cmake/ament_cmake_export_libraries-extras.cmake
+-- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/cmake/p10_llc_controllerConfig.cmake
+-- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/cmake/p10_llc_controllerConfig-version.cmake
+-- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/package.xml

@@ -1,0 +1,17 @@
+[1.937s] Invoking command in '/root/arob_ws/src/build/arob_ros2_lab1_py': PYTHONPATH=/root/arob_ws/src/build/arob_ros2_lab1_py/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/root/arob_ws/src/install/arob_ros2_lab1_py/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /root/arob_ws/src/build/arob_ros2_lab1_py/build --no-deps symlink_data
+[2.357s] running develop
+[2.604s] running egg_info
+[2.604s] writing arob_ros2_lab1_py.egg-info/PKG-INFO
+[2.605s] writing dependency_links to arob_ros2_lab1_py.egg-info/dependency_links.txt
+[2.605s] writing entry points to arob_ros2_lab1_py.egg-info/entry_points.txt
+[2.605s] writing requirements to arob_ros2_lab1_py.egg-info/requires.txt
+[2.605s] writing top-level names to arob_ros2_lab1_py.egg-info/top_level.txt
+[2.608s] reading manifest file 'arob_ros2_lab1_py.egg-info/SOURCES.txt'
+[2.609s] writing manifest file 'arob_ros2_lab1_py.egg-info/SOURCES.txt'
+[2.611s] running build_ext
+[2.611s] Creating /root/arob_ws/src/install/arob_ros2_lab1_py/lib/python3.10/site-packages/arob-ros2-lab1-py.egg-link (link to .)
+[2.612s] Installing py_hello_world script to /root/arob_ws/src/install/arob_ros2_lab1_py/lib/arob_ros2_lab1_py
+[2.613s] 
+[2.613s] Installed /root/arob_ws/src/build/arob_ros2_lab1_py
+[2.613s] running symlink_data
+[2.653s] Invoked command in '/root/arob_ws/src/build/arob_ros2_lab1_py' returned '0': PYTHONPATH=/root/arob_ws/src/build/arob_ros2_lab1_py/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/root/arob_ws/src/install/arob_ros2_lab1_py/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /root/arob_ws/src/build/arob_ros2_lab1_py/build --no-deps symlink_data

@@ -1,0 +1,32 @@
+[0.888s] Invoking command in '/root/arob_ws/src/build/p10_llc_controller': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/arob_ws/src/install/arob_ros2_lab1_py:/root/arob_ws/src/install/arob_lab_drones:/root/arob_ws/install/arob_ros2_lab1_py:/root/arob_ws/install/arob_lab_drones:/opt/ros/humble /usr/bin/cmake --build /root/arob_ws/src/build/p10_llc_controller -- -j28 -l28
+[0.969s] [35m[1mConsolidate compiler generated dependencies of target p10_llc_controller[0m
+[1.015s] [100%] Built target p10_llc_controller
+[1.034s] Invoked command in '/root/arob_ws/src/build/p10_llc_controller' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/arob_ws/src/install/arob_ros2_lab1_py:/root/arob_ws/src/install/arob_lab_drones:/root/arob_ws/install/arob_ros2_lab1_py:/root/arob_ws/install/arob_lab_drones:/opt/ros/humble /usr/bin/cmake --build /root/arob_ws/src/build/p10_llc_controller -- -j28 -l28
+[1.038s] Invoking command in '/root/arob_ws/src/build/p10_llc_controller': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/arob_ws/src/install/arob_ros2_lab1_py:/root/arob_ws/src/install/arob_lab_drones:/root/arob_ws/install/arob_ros2_lab1_py:/root/arob_ws/install/arob_lab_drones:/opt/ros/humble /usr/bin/cmake --install /root/arob_ws/src/build/p10_llc_controller
+[1.051s] -- Install configuration: "Release"
+[1.052s] -- Execute custom install script
+[1.053s] -- Symlinking: /root/arob_ws/src/install/p10_llc_controller/lib/libp10_llc_controller.so
+[1.072s] -- Symlinking: /root/arob_ws/src/install/p10_llc_controller/include//AROB_lab4/llc_controller.hpp
+[1.088s] -- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/environment/library_path.sh
+[1.103s] -- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/environment/library_path.dsv
+[1.121s] -- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller//p10_llc_controller.xml
+[1.136s] -- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/ament_index/resource_index/package_run_dependencies/p10_llc_controller
+[1.150s] -- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/ament_index/resource_index/parent_prefix_path/p10_llc_controller
+[1.164s] -- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/environment/ament_prefix_path.sh
+[1.178s] -- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/environment/ament_prefix_path.dsv
+[1.192s] -- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/environment/path.sh
+[1.205s] -- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/environment/path.dsv
+[1.222s] -- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/local_setup.bash
+[1.240s] -- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/local_setup.sh
+[1.255s] -- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/local_setup.zsh
+[1.272s] -- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/local_setup.dsv
+[1.286s] -- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/package.dsv
+[1.302s] -- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/ament_index/resource_index/packages/p10_llc_controller
+[1.317s] -- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/ament_index/resource_index/nav2_core__pluginlib__plugin/p10_llc_controller
+[1.332s] -- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/cmake/ament_cmake_export_include_directories-extras.cmake
+[1.346s] -- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/cmake/ament_cmake_export_libraries-extras.cmake
+[1.360s] -- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/cmake/ament_cmake_export_dependencies-extras.cmake
+[1.378s] -- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/cmake/p10_llc_controllerConfig.cmake
+[1.395s] -- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/cmake/p10_llc_controllerConfig-version.cmake
+[1.411s] -- Symlinking: /root/arob_ws/src/install/p10_llc_controller/share/p10_llc_controller/package.xml
+[1.431s] Invoked command in '/root/arob_ws/src/build/p10_llc_controller' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/arob_ws/src/install/arob_ros2_lab1_py:/root/arob_ws/src/install/arob_lab_drones:/root/arob_ws/install/arob_ros2_lab1_py:/root/arob_ws/install/arob_lab_drones:/opt/ros/humble /usr/bin/cmake --install /root/arob_ws/src/build/p10_llc_controller

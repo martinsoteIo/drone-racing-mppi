@@ -1,0 +1,38 @@
+[35m[1mConsolidate compiler generated dependencies of target rrt_global_planner_plugin[0m
+[ 50%] [32mBuilding CXX object CMakeFiles/rrt_global_planner_plugin.dir/src/rrt_global_planner.cpp.o[0m
+[01m[K/root/arob_ws/src/rrt_global_planner/src/rrt_global_planner.cpp:[m[K In member function ‘[01m[Kbool rrt_global_planner::RRTPlanner::computeRRT(std::vector<int>, std::vector<int>, std::vector<std::vector<int> >&)[m[K’:
+[01m[K/root/arob_ws/src/rrt_global_planner/src/rrt_global_planner.cpp:211:25:[m[K [01;35m[Kwarning: [m[Knarrowing conversion of ‘[01m[Kx_rand[m[K’ from ‘[01m[Kfloat[m[K’ to ‘[01m[Kint[m[K’ [[01;35m[K-Wnarrowing[m[K]
+  211 |         tree.push_back({[01;35m[Kx_rand[m[K, y_rand, n});
+      |                         [01;35m[K^~~~~~[m[K
+[01m[K/root/arob_ws/src/rrt_global_planner/src/rrt_global_planner.cpp:211:33:[m[K [01;35m[Kwarning: [m[Knarrowing conversion of ‘[01m[Ky_rand[m[K’ from ‘[01m[Kfloat[m[K’ to ‘[01m[Kint[m[K’ [[01;35m[K-Wnarrowing[m[K]
+  211 |         tree.push_back({x_rand, [01;35m[Ky_rand[m[K, n});
+      |                                 [01;35m[K^~~~~~[m[K
+[100%] [32m[1mLinking CXX shared library librrt_global_planner_plugin.so[0m
+[100%] Built target rrt_global_planner_plugin
+-- Install configuration: ""
+-- Execute custom install script
+-- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner//rrt_global_planner_plugin.xml
+-- Symlinking: /root/arob_ws/src/install/rrt_global_planner/lib/librrt_global_planner_plugin.so
+-- Symlinking: /root/arob_ws/src/install/rrt_global_planner/include//rrt_global_planner/rrt_global_planner.hpp
+-- Up-to-date symlink: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/rrt_global_planner_plugin.xml
+-- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/environment/library_path.sh
+-- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/environment/library_path.dsv
+-- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/ament_index/resource_index/package_run_dependencies/rrt_global_planner
+-- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/ament_index/resource_index/parent_prefix_path/rrt_global_planner
+-- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/environment/ament_prefix_path.sh
+-- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/environment/ament_prefix_path.dsv
+-- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/environment/path.sh
+-- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/environment/path.dsv
+-- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/local_setup.bash
+-- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/local_setup.sh
+-- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/local_setup.zsh
+-- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/local_setup.dsv
+-- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/package.dsv
+-- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/ament_index/resource_index/packages/rrt_global_planner
+-- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/ament_index/resource_index/nav2_core__pluginlib__plugin/rrt_global_planner
+-- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/cmake/ament_cmake_export_include_directories-extras.cmake
+-- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/cmake/ament_cmake_export_libraries-extras.cmake
+-- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/cmake/rrt_global_plannerConfig.cmake
+-- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/cmake/rrt_global_plannerConfig-version.cmake
+-- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/package.xml

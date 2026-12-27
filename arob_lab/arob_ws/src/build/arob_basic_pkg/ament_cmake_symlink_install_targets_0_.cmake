@@ -1,0 +1,1 @@
+ament_cmake_symlink_install_targets("TARGET_FILES" "/root/arob_ws/src/build/arob_basic_pkg/talker" "/root/arob_ws/src/build/arob_basic_pkg/listener" "TARGETS" "talker" "listener" "DESTINATION" "lib/arob_basic_pkg")

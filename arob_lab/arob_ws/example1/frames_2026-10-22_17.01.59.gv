@@ -1,0 +1,18 @@
+digraph G {
+"drone0" -> "drone0/rotor_3"[label=" Broadcaster: default_authority\nAverage rate: 250.199\nBuffer length: 5.032\nMost recent transform: 294.78\nOldest transform: 289.748\n"];
+"drone0/odom" -> "drone0"[label=" Broadcaster: default_authority\nAverage rate: 83.533\nBuffer length: 5.016\nMost recent transform: 294.768\nOldest transform: 289.752\n"];
+"drone0" -> "drone0/rotor_2"[label=" Broadcaster: default_authority\nAverage rate: 250.199\nBuffer length: 5.032\nMost recent transform: 294.78\nOldest transform: 289.748\n"];
+"drone0" -> "drone0/rotor_1"[label=" Broadcaster: default_authority\nAverage rate: 250.199\nBuffer length: 5.032\nMost recent transform: 294.78\nOldest transform: 289.748\n"];
+"drone0" -> "drone0/rotor_0"[label=" Broadcaster: default_authority\nAverage rate: 250.199\nBuffer length: 5.032\nMost recent transform: 294.78\nOldest transform: 289.748\n"];
+"earth" -> "drone0/map"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"drone0/map" -> "drone0/odom"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"drone0/imu" -> "drone0/imu/internal"[label=" Broadcaster: default_authority\nAverage rate: 83.532\nBuffer length: 5.028\nMost recent transform: 294.78\nOldest transform: 289.752\n"];
+"drone0" -> "drone0/imu"[label=" Broadcaster: default_authority\nAverage rate: 83.532\nBuffer length: 5.028\nMost recent transform: 294.78\nOldest transform: 289.752\n"];
+"drone0/imu/internal" -> "drone0/imu/internal/imu"[label=" Broadcaster: default_authority\nAverage rate: 83.532\nBuffer length: 5.028\nMost recent transform: 294.78\nOldest transform: 289.752\n"];
+"drone0" -> "drone0/base_link"[label=" Broadcaster: default_authority\nAverage rate: 83.532\nBuffer length: 5.028\nMost recent transform: 294.78\nOldest transform: 289.752\n"];
+"drone0/odom" -> "drone0/base_footprint"[label=" Broadcaster: default_authority\nAverage rate: 83.533\nBuffer length: 5.016\nMost recent transform: 294.768\nOldest transform: 289.752\n"];
+edge [style=invis];
+ subgraph cluster_legend { style=bold; color=black; label ="view_frames Result";
+"Recorded at time: 1792688519.2416956"[ shape=plaintext ] ;
+}->"earth";
+}

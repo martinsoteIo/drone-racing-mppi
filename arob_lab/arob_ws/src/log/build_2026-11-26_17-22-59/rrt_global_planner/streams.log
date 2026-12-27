@@ -1,0 +1,42 @@
+[0.893s] Invoking command in '/root/arob_ws/src/build/rrt_global_planner': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/arob_ws/src/install/arob_ros2_lab1_py:/root/arob_ws/src/install/arob_lab_drones:/root/arob_ws/install/arob_ros2_lab1_py:/root/arob_ws/install/arob_lab_drones:/opt/ros/humble /usr/bin/cmake --build /root/arob_ws/src/build/rrt_global_planner -- -j28 -l28
+[0.970s] [35m[1mConsolidate compiler generated dependencies of target rrt_global_planner_plugin[0m
+[1.020s] [ 50%] [32mBuilding CXX object CMakeFiles/rrt_global_planner_plugin.dir/src/rrt_global_planner.cpp.o[0m
+[5.862s] [01m[K/root/arob_ws/src/rrt_global_planner/src/rrt_global_planner.cpp:[m[K In member function ‘[01m[Kbool rrt_global_planner::RRTPlanner::computeRRT(std::vector<int>, std::vector<int>, std::vector<std::vector<int> >&)[m[K’:
+[5.863s] [01m[K/root/arob_ws/src/rrt_global_planner/src/rrt_global_planner.cpp:211:25:[m[K [01;35m[Kwarning: [m[Knarrowing conversion of ‘[01m[Kx_rand[m[K’ from ‘[01m[Kfloat[m[K’ to ‘[01m[Kint[m[K’ [[01;35m[K-Wnarrowing[m[K]
+[5.863s]   211 |         tree.push_back({[01;35m[Kx_rand[m[K, y_rand, n});
+[5.863s]       |                         [01;35m[K^~~~~~[m[K
+[5.863s] [01m[K/root/arob_ws/src/rrt_global_planner/src/rrt_global_planner.cpp:211:33:[m[K [01;35m[Kwarning: [m[Knarrowing conversion of ‘[01m[Ky_rand[m[K’ from ‘[01m[Kfloat[m[K’ to ‘[01m[Kint[m[K’ [[01;35m[K-Wnarrowing[m[K]
+[5.863s]   211 |         tree.push_back({x_rand, [01;35m[Ky_rand[m[K, n});
+[5.863s]       |                                 [01;35m[K^~~~~~[m[K
+[9.762s] [100%] [32m[1mLinking CXX shared library librrt_global_planner_plugin.so[0m
+[10.310s] [100%] Built target rrt_global_planner_plugin
+[10.328s] Invoked command in '/root/arob_ws/src/build/rrt_global_planner' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/arob_ws/src/install/arob_ros2_lab1_py:/root/arob_ws/src/install/arob_lab_drones:/root/arob_ws/install/arob_ros2_lab1_py:/root/arob_ws/install/arob_lab_drones:/opt/ros/humble /usr/bin/cmake --build /root/arob_ws/src/build/rrt_global_planner -- -j28 -l28
+[10.330s] Invoking command in '/root/arob_ws/src/build/rrt_global_planner': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/arob_ws/src/install/arob_ros2_lab1_py:/root/arob_ws/src/install/arob_lab_drones:/root/arob_ws/install/arob_ros2_lab1_py:/root/arob_ws/install/arob_lab_drones:/opt/ros/humble /usr/bin/cmake --install /root/arob_ws/src/build/rrt_global_planner
+[10.342s] -- Install configuration: ""
+[10.343s] -- Execute custom install script
+[10.343s] -- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner//rrt_global_planner_plugin.xml
+[10.354s] -- Symlinking: /root/arob_ws/src/install/rrt_global_planner/lib/librrt_global_planner_plugin.so
+[10.368s] -- Symlinking: /root/arob_ws/src/install/rrt_global_planner/include//rrt_global_planner/rrt_global_planner.hpp
+[10.380s] -- Up-to-date symlink: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/rrt_global_planner_plugin.xml
+[10.380s] -- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/environment/library_path.sh
+[10.393s] -- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/environment/library_path.dsv
+[10.407s] -- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/ament_index/resource_index/package_run_dependencies/rrt_global_planner
+[10.419s] -- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/ament_index/resource_index/parent_prefix_path/rrt_global_planner
+[10.431s] -- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/environment/ament_prefix_path.sh
+[10.442s] -- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/environment/ament_prefix_path.dsv
+[10.454s] -- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/environment/path.sh
+[10.467s] -- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/environment/path.dsv
+[10.480s] -- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/local_setup.bash
+[10.492s] -- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/local_setup.sh
+[10.502s] -- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/local_setup.zsh
+[10.514s] -- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/local_setup.dsv
+[10.527s] -- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/package.dsv
+[10.540s] -- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/ament_index/resource_index/packages/rrt_global_planner
+[10.551s] -- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/ament_index/resource_index/nav2_core__pluginlib__plugin/rrt_global_planner
+[10.565s] -- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/cmake/ament_cmake_export_include_directories-extras.cmake
+[10.577s] -- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/cmake/ament_cmake_export_libraries-extras.cmake
+[10.590s] -- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/cmake/ament_cmake_export_dependencies-extras.cmake
+[10.602s] -- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/cmake/rrt_global_plannerConfig.cmake
+[10.614s] -- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/cmake/rrt_global_plannerConfig-version.cmake
+[10.627s] -- Symlinking: /root/arob_ws/src/install/rrt_global_planner/share/rrt_global_planner/package.xml
+[10.642s] Invoked command in '/root/arob_ws/src/build/rrt_global_planner' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/arob_ws/src/install/arob_ros2_lab1_py:/root/arob_ws/src/install/arob_lab_drones:/root/arob_ws/install/arob_ros2_lab1_py:/root/arob_ws/install/arob_lab_drones:/opt/ros/humble /usr/bin/cmake --install /root/arob_ws/src/build/rrt_global_planner

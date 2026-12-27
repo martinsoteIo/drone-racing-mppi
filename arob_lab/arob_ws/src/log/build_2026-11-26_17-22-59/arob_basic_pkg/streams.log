@@ -1,0 +1,28 @@
+[0.055s] Invoking command in '/root/arob_ws/src/build/arob_basic_pkg': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/arob_ws/src/install/arob_ros2_lab1_py:/root/arob_ws/src/install/arob_lab_drones:/root/arob_ws/install/arob_ros2_lab1_py:/root/arob_ws/install/arob_lab_drones:/opt/ros/humble /usr/bin/cmake --build /root/arob_ws/src/build/arob_basic_pkg -- -j28 -l28
+[0.923s] [35m[1mConsolidate compiler generated dependencies of target listener[0m
+[0.926s] [35m[1mConsolidate compiler generated dependencies of target talker[0m
+[0.926s] [ 50%] Built target listener
+[0.927s] [100%] Built target talker
+[0.938s] Invoked command in '/root/arob_ws/src/build/arob_basic_pkg' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/arob_ws/src/install/arob_ros2_lab1_py:/root/arob_ws/src/install/arob_lab_drones:/root/arob_ws/install/arob_ros2_lab1_py:/root/arob_ws/install/arob_lab_drones:/opt/ros/humble /usr/bin/cmake --build /root/arob_ws/src/build/arob_basic_pkg -- -j28 -l28
+[0.957s] Invoking command in '/root/arob_ws/src/build/arob_basic_pkg': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/arob_ws/src/install/arob_ros2_lab1_py:/root/arob_ws/src/install/arob_lab_drones:/root/arob_ws/install/arob_ros2_lab1_py:/root/arob_ws/install/arob_lab_drones:/opt/ros/humble /usr/bin/cmake --install /root/arob_ws/src/build/arob_basic_pkg
+[0.971s] -- Install configuration: ""
+[0.971s] -- Execute custom install script
+[0.972s] -- Symlinking: /root/arob_ws/src/install/arob_basic_pkg/lib/arob_basic_pkg/talker
+[0.990s] -- Symlinking: /root/arob_ws/src/install/arob_basic_pkg/lib/arob_basic_pkg/listener
+[1.009s] -- Symlinking: /root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/launch/publisher_subscriber.launch.py
+[1.026s] -- Symlinking: /root/arob_ws/src/install/arob_basic_pkg/share/ament_index/resource_index/package_run_dependencies/arob_basic_pkg
+[1.045s] -- Symlinking: /root/arob_ws/src/install/arob_basic_pkg/share/ament_index/resource_index/parent_prefix_path/arob_basic_pkg
+[1.060s] -- Symlinking: /root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/environment/ament_prefix_path.sh
+[1.076s] -- Symlinking: /root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/environment/ament_prefix_path.dsv
+[1.093s] -- Symlinking: /root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/environment/path.sh
+[1.108s] -- Symlinking: /root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/environment/path.dsv
+[1.126s] -- Symlinking: /root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/local_setup.bash
+[1.141s] -- Symlinking: /root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/local_setup.sh
+[1.158s] -- Symlinking: /root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/local_setup.zsh
+[1.173s] -- Symlinking: /root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/local_setup.dsv
+[1.189s] -- Symlinking: /root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/package.dsv
+[1.203s] -- Symlinking: /root/arob_ws/src/install/arob_basic_pkg/share/ament_index/resource_index/packages/arob_basic_pkg
+[1.219s] -- Symlinking: /root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/cmake/arob_basic_pkgConfig.cmake
+[1.232s] -- Symlinking: /root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/cmake/arob_basic_pkgConfig-version.cmake
+[1.248s] -- Symlinking: /root/arob_ws/src/install/arob_basic_pkg/share/arob_basic_pkg/package.xml
+[1.267s] Invoked command in '/root/arob_ws/src/build/arob_basic_pkg' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/root/arob_ws/src/install/arob_ros2_lab1_py:/root/arob_ws/src/install/arob_lab_drones:/root/arob_ws/install/arob_ros2_lab1_py:/root/arob_ws/install/arob_lab_drones:/opt/ros/humble /usr/bin/cmake --install /root/arob_ws/src/build/arob_basic_pkg

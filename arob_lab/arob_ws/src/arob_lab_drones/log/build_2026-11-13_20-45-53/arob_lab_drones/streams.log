@@ -1,0 +1,17 @@
+[1.178s] Invoking command in '/root/arob_ws/src/arob_lab_drones/build/arob_lab_drones': PYTHONPATH=/root/arob_ws/src/arob_lab_drones/build/arob_lab_drones/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/root/arob_ws/src/arob_lab_drones/install/arob_lab_drones/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /root/arob_ws/src/arob_lab_drones/build/arob_lab_drones/build --no-deps symlink_data
+[1.501s] running develop
+[1.685s] running egg_info
+[1.685s] writing arob_lab_drones.egg-info/PKG-INFO
+[1.686s] writing dependency_links to arob_lab_drones.egg-info/dependency_links.txt
+[1.686s] writing entry points to arob_lab_drones.egg-info/entry_points.txt
+[1.686s] writing requirements to arob_lab_drones.egg-info/requires.txt
+[1.686s] writing top-level names to arob_lab_drones.egg-info/top_level.txt
+[1.688s] reading manifest file 'arob_lab_drones.egg-info/SOURCES.txt'
+[1.689s] writing manifest file 'arob_lab_drones.egg-info/SOURCES.txt'
+[1.691s] running build_ext
+[1.691s] Creating /root/arob_ws/src/arob_lab_drones/install/arob_lab_drones/lib/python3.10/site-packages/arob-lab-drones.egg-link (link to .)
+[1.693s] Installing drone_race script to /root/arob_ws/src/arob_lab_drones/install/arob_lab_drones/lib/arob_lab_drones
+[1.693s] 
+[1.693s] Installed /root/arob_ws/src/arob_lab_drones/build/arob_lab_drones
+[1.693s] running symlink_data
+[1.733s] Invoked command in '/root/arob_ws/src/arob_lab_drones/build/arob_lab_drones' returned '0': PYTHONPATH=/root/arob_ws/src/arob_lab_drones/build/arob_lab_drones/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/root/arob_ws/src/arob_lab_drones/install/arob_lab_drones/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /root/arob_ws/src/arob_lab_drones/build/arob_lab_drones/build --no-deps symlink_data

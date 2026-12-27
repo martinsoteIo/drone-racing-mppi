@@ -1,0 +1,1 @@
+ament_cmake_symlink_install_targets("TARGET_FILES" "/root/arob_ws/src/build/rrt_global_planner/librrt_global_planner_plugin.so" "TARGETS" "rrt_global_planner_plugin" "ARCHIVE_DESTINATION" "lib" "LIBRARY_DESTINATION" "lib" "RUNTIME_DESTINATION" "lib/rrt_global_planner")
