@@ -15,7 +15,8 @@ from mppi_core.gates import GATES           # noqa: E402
 from comparacion.reference import Reference # noqa: E402
 from mppi_core.track import Track           # noqa: E402
 
-NAMES = {'progress': 'Progreso de puerta', 'tracking': 'Seguimiento', 'contour': 'Contorno', 'watch': 'Práctica 3'}
+NAMES = {'progress': 'Progreso de puerta', 'tracking': 'Seguimiento', 'contour': 'Contorno', '3j': 'Los tres sumados',
+         'watch': 'Práctica 3'}
 # categorical slots in fixed order: the colour follows the method in every figure
 COLORS = {'progress': '#257de0', 'tracking': '#f47230', 'contour': '#00b894', 'watch': '#f2a600'}
 INK, INK2, GRID, AXIS = '#191919', '#666666', '#e7e7e7', '#c2c2c2'
@@ -26,6 +27,7 @@ TITLES = {
     'E4': 'E4 · Parámetros del MPPI, uno cada vez (progreso de puerta, gates.txt)',
     'E6': 'E6 · Puerta 2 desplazada 1 m durante el vuelo, sin replanificar (gates.txt)',
     'E7': 'E7 · Agresividad de los métodos con referencia (gates.txt)',
+    'E8': 'E8 · Los tres costes sumados en un MPPI (M = 512)',
 }
 
 
@@ -170,6 +172,8 @@ def config_label(js):
         if cost == 'tracking':
             return f"Seguimiento, a_ref = {js['ref_amax']} m/s²"
         return f"Contorno, μ = {cfg.split('wprog')[1]}"
+    if exp == 'E8':
+        return f"{NAMES[cost]} · {lists}" + (f", puerta {js['move_gate']} desplazada" if js.get('move_gate') else '')
     return cfg
 
 
@@ -179,7 +183,7 @@ def sort_key(row):
     num = re.findall(r'[0-9.]+', cfg.split('_')[0] if exp != 'E7' else cfg)
     val = float(num[-1].rstrip('.')) if num else 0.0
     cost = next((i for i, c in enumerate(NAMES) if cfg.startswith(c)), 9)
-    if exp == 'E1':
+    if exp in ('E1', 'E8'):
         return (row['label'].split('·')[-1], cost)
     if exp == 'E4':
         group = next((i for i, p in enumerate(('default', 'lam', 'sigma', 'K')) if cfg.startswith(p)), 9)

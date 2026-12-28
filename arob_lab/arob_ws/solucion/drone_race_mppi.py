@@ -5,6 +5,8 @@ Three costs inside the same MPPI, as in Zhao, Guan and Li (ICRA 2026):
   --cost progress   gate progress, no reference trajectory (the method of the paper)
   --cost tracking   follow a minimum-snap reference through the gates (time-parameterised)
   --cost contour    contouring: stay on the reference path and maximise progress along it
+  --cost 3j         the three costs added up, with the weights of --alpha (not in the paper); it has its
+                    own launcher, drone_race_mppi_3j.py
   --cost watch      no control: only time another controller (e.g. the lab 3 node) with the
                     same gate and finish checks
   --only-start      take off if needed, go to (0, 0, 1) in position mode and exit (used before E2)
@@ -202,7 +204,7 @@ class DroneRaceMPPI(Node):
         self.pub_gates.publish(arr)
 
     def draw_reference(self):
-        if self.args.cost in ('tracking', 'contour'):
+        if self.ref is not None:
             arr = MarkerArray()
             arr.markers.append(self.line('mppi_reference', 0, self.ref.P_arc[::4], (0.6, 0.6, 0.6, 0.8), 0.03))
             self.pub_traj.publish(arr)
@@ -287,7 +289,7 @@ class DroneRaceMPPI(Node):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description='Drone race with MPPI: gate progress, tracking or contour')
+    ap = argparse.ArgumentParser(description='Drone race with MPPI: gate progress, tracking, contour or the three together')
     add_args(ap)
     ap.add_argument('--sim-time', type=lambda x: x.lower() in ('1', 'true', 'yes'), default=True)
     ap.add_argument('--no-start', action='store_true', help='do not go to (0, 0, 1) before the race')

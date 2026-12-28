@@ -49,6 +49,10 @@ def experiments(n_seeds, p3_mode='velocity'):
                 for a in (2.0, 3.0) for s in S2] +
                [dict(name=f'contour_wprog{mu}_s{s}', cost='contour', gates='gates.txt', mu=mu, seed=s)
                 for mu in (32, 128) for s in S2])
+    E['E8'] = ('Los tres costes sumados en un MPPI, también con la puerta 2 desplazada (M = 512)',
+               [dict(name=f'3j_{g[:-4]}_s{s}', cost='3j', gates=g, M=512, seed=s) for g in LISTS for s in S] +
+               [dict(name=f'3j_moved_s{s}', cost='3j', gates='gates.txt', M=512, seed=s, move_gate=2,
+                     move_offset=(0.0, 1.0, 0.0), move_at=1.0) for s in S2])
     return E
 
 
