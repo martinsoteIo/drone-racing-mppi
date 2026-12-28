@@ -1,0 +1,8 @@
+[INFO] [1797613593.846732886] [drone_race_mppi]: Drone already flying: no take-off
+[INFO] [1797613594.937295195] [drone_race_mppi]: Race started: cost=contour, 4 gates, M=1024, K=30, 20 Hz
+[INFO] [1797613597.426934758] [drone_race_mppi]: Gate 1/4 at t=2.44 s, 0.30 m from its centre
+[INFO] [1797613600.098034595] [drone_race_mppi]: Gate 2/4 at t=5.09 s, 0.19 m from its centre
+[INFO] [1797613603.989972441] [drone_race_mppi]: Gate 3/4 at t=8.90 s, 0.46 m from its centre
+[INFO] [1797613607.107765396] [drone_race_mppi]: Gate 4/4 at t=11.90 s, 0.19 m from its centre
+[INFO] [1797613612.726266247] [drone_race_mppi]: RESULT OK: lap 16.056 s (race 16.796 s), gates 4/4, misses 0, gate error mean/max 0.286/0.461 m, compute 43.17/86.15 ms (median/p95)
+[WARN] [1797613612.738481767] [drone_race_mppi]: The MPPI took longer than the 50 ms cycle in 26 % of the iterations: the loop ran slower than 20 Hz. Close RViz, minimise Gazebo or lower --samples.

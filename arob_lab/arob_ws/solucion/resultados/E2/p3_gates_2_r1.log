@@ -1,0 +1,44 @@
+[INFO] [1797527772.141011203] [drone_race_mppi]: Watch mode: waiting for the drone at the take-off point...
+[INFO] [1797527773.159978220] [drone_race_mppi]: Drone at the take-off point: timing starts when it leaves it
+[INFO] [1797527776.896297773] [drone_race_node]: Read 5 gates from /root/arob_ws/src/arob_lab_drones/data/gates_2.txt
+[INFO] [1797527777.609247608] [drone_race_node]: Optimising segment times (initial race: 18.99 s, acceleration below 2.00 m/s2 and jerk below 1.30 m/s3)...
+[INFO] [1797527785.272557832] [drone_race_node]: Trajectory: 17.46 s (optimised from 18.99 s, worst predicted gate crossing 0.43 m from its centre)
+[INFO] [1797527785.480681103] [drone0.drone0_interface]: Starting drone0
+[INFO] [1797527786.104341186] [drone0.drone0_interface]: drone0 interface initialized
+[ERROR] [1797527787.193734255] [drone0.drone0_interface]: Service returned failure
+[ERROR] [1797527788.287998508] [drone0.drone0_interface]: Service returned failure
+[WARN] [1797527788.455825541] [drone0.drone0_interface]: Goal Rejected
+[INFO] [1797527789.544083148] [drone_race_node]: Controlling drone in POSITION mode
+[INFO] [1797527789.747130143] [drone_race_node]: SetControlMode call success=True
+[INFO] [1797527793.732746493] [drone_race_mppi]: Race started: cost=watch, 5 gates, M=1024, K=30, 20 Hz
+[INFO] [1797527795.141239781] [drone_race_mppi]: Gate 1/5 at t=1.37 s, 0.43 m from its centre
+[INFO] [1797527795.188104935] [drone_race_node]: Gate 1/5 crossed at t = 5.08 s (+5.08 s since the previous one), 0.44 m from its centre
+[WARN] [1797527799.663267826] [drone_race_mppi]: Gate 2: plane crossed OUTSIDE the opening at t=5.64 s
+[INFO] [1797527799.752910825] [drone_race_node]: Gate 2/5 crossed at t = 9.38 s (+4.30 s since the previous one), 0.94 m from its centre  (OUTSIDE THE FRAME!)
+[INFO] [1797527801.280067274] [drone_race_mppi]: Gate 3/5 at t=7.19 s, 0.48 m from its centre
+[INFO] [1797527801.352213295] [drone_race_node]: Gate 3/5 crossed at t = 10.93 s (+1.55 s since the previous one), 0.52 m from its centre
+[WARN] [1797527805.884058025] [drone_race_mppi]: Gate 4: plane crossed OUTSIDE the opening at t=11.60 s
+[INFO] [1797527886.889105674] [drone_race_mppi]: RESULT FAIL: lap 90.016 s (race 90.016 s), gates 2/5, misses 2, gate error mean/max 0.454/0.479 m, compute None/None ms (median/p95)
+Drone Race Node launched
+Initializing Aerostack Drone
+Offboard
+Arm
+Take Off
+Drone ready to fly
+Traceback (most recent call last):
+  File "/root/arob_ws/install/arob_lab_drones/lib/arob_lab_drones/drone_race", line 33, in <module>
+    sys.exit(load_entry_point('arob-lab-drones', 'console_scripts', 'drone_race')())
+  File "/root/arob_ws/build/arob_lab_drones/arob_lab_drones/drone_race.py", line 888, in main
+    rclpy.spin(node)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+    executor.spin_once()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 681, in _wait_for_ready_callbacks
+    wait_set.wait(timeout_nsec)
+KeyboardInterrupt
+[ros2run]: Interrupt

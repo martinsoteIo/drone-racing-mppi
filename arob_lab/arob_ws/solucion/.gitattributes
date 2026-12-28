@@ -1,0 +1,4 @@
+# LF line endings also on Windows: the scripts run in a Linux container
+* text=auto eol=lf
+# the files of our races, exactly as they were written
+resultados/** -text
