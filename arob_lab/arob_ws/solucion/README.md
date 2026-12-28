@@ -1,6 +1,6 @@
 # Gate-progress MPPI for the drone race
 
-Practical work for Autonomous Robots (University of Zaragoza, 2026–27): a ROS 2 node that flies the drone race of lab 3 with MPPI. It implements F. Zhao, X. Guan and S. Li, *Beyond Reference Trajectories: A Waypoint-Based Model Predictive Path Integral Control for Agile Drone Racing* (ICRA 2026, [arXiv:2509.14726](https://arxiv.org/abs/2509.14726)). As in the paper, the same controller runs with three costs:
+Practical work for Autonomous Robots (University of Zaragoza, 2026–27): a ROS 2 node that flies the drone race of lab 3 with MPPI. It implements F. Zhao, X. Guan and S. Li, *Beyond Reference Trajectories: A Waypoint-Based Model Predictive Path Integral Control for Agile Drone Racing* (ICRA 2026, [arXiv:2509.14726](https://arxiv.org/abs/2509.14726)). As in the paper, the same controller runs with three costs, one at a time. The last row of the table is a test of our own that adds them up:
 
 | `--cost` | What it rewards | What it needs | Role |
 |---|---|---|---|

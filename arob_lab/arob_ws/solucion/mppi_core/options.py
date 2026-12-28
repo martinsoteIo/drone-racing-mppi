@@ -60,7 +60,6 @@ def build(args, gates):
     if args.cost == 'progress':
         mppi = MPPI(track, **options)
     elif args.cost in ('tracking', 'contour', '3j'):
-        from comparacion.mppi_3j import MPPI3J
         from comparacion.contour import MPPIContour
         from comparacion.reference import Reference
         from comparacion.tracking import MPPITracking
@@ -70,6 +69,7 @@ def build(args, gates):
         elif args.cost == 'contour':
             mppi = MPPIContour(track, ref, q_c=args.q_c, mu=args.mu, **options)
         else:
+            from comparacion.mppi_3j import MPPI3J
             mppi = MPPI3J(track, ref, alpha=args.alpha, Q_p=args.Q_p, Q_v=args.Q_v, q_c=args.q_c, mu=args.mu,
                           **options)
     move = None
