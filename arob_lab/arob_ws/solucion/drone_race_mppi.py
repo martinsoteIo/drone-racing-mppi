@@ -271,7 +271,7 @@ class DroneRaceMPPI(Node):
     def results(self):
         summary = self.race.summary(self.compute_ms, period_ms=1000.0 / self.args.rate,
                                     **run_info(self.args, self.gates), simulator='gazebo',
-                                    ref_duration=round(self.ref.duration, 3))
+                                    ref_duration=round(self.ref.duration, 3) if self.ref is not None else None)
         write_outputs(self.args.out, summary, self.race.log)
         self.get_logger().info(
             f"RESULT {'OK' if summary['ok'] else 'FAIL'}: lap {summary['lap_time_exit']} s "

@@ -1,8 +1,9 @@
-"""Reference of the tracking and contour costs, tau_ref and P_arc in the paper."""
+"""Reference trajectory of the tracking and contour costs, tau_ref and P_arc in the paper. It is computed
+before the race. Gate progress does not use it."""
 import math
 import numpy as np
 
-from .gates import START
+from mppi_core.gates import START
 from .min_snap import min_snap, sample_poly
 
 

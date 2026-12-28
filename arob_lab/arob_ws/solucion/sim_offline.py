@@ -52,15 +52,16 @@ def main(argv=None):
 
     summary = race.summary(ms, period_ms=1000.0 / args.rate, **run_info(args, gates), simulator='offline',
                            plant=dict(tau=args.plant_tau, amax=args.plant_amax, delay=args.plant_delay,
-                                      noise=args.plant_noise), ref_duration=round(ref.duration, 3))
+                                      noise=args.plant_noise),
+                           ref_duration=round(ref.duration, 3) if ref is not None else None)
     write_outputs(args.out, summary, race.log)
     if not args.quiet:
         print(f"{args.cost:8s} {os.path.basename(args.gates):11s} M={args.M:<5d} "
               f"{'OK ' if summary['ok'] else 'FAIL'} lap {summary['lap_time_exit']} s "
               f"(race {summary['lap_time']} s), gates {summary['gates_ok']}/{summary['n_gates']}, "
               f"misses {summary['misses']}, gate err {summary['gate_err_mean']}/{summary['gate_err_max']} m, "
-              f"vmax {summary['v_max']}, dev {summary['dev_mean']} m, "
-              f"{summary['compute_ms_median']} ms/it (ref {ref.duration:.1f} s)")
+              f"vmax {summary['v_max']}, {summary['compute_ms_median']} ms/it"
+              + (f", reference of {ref.duration:.1f} s, dev {summary['dev_mean']} m" if ref is not None else ', no reference'))
     return summary
 
 

@@ -6,10 +6,11 @@ import os
 import numpy as np
 
 from .gates import DATA_DIR
-from .mppi import COSTS, MPPI
+from .mppi import MPPI
 from .race import Race
-from .reference import Reference
 from .track import Track
+
+COSTS = ('progress', 'tracking', 'contour')      # progress is the method; the others, the comparison
 
 
 def add_args(ap):
@@ -47,14 +48,23 @@ def add_args(ap):
 
 
 def build(args, gates):
-    """Track, reference, MPPI and race logic from the options."""
+    """Track, reference, controller and race logic from the options. Gate progress, the method, only gets
+    the gates (its reference is None): the folder comparacion/ is not even imported."""
     track = Track(gates, margin=args.margin)
-    ref = Reference(Track(gates), v_max=args.ref_vmax, a_max=args.ref_amax)
-    mppi = None
-    if args.cost in COSTS:
-        mppi = MPPI(track, cost=args.cost, ref=ref, M=args.M, K=args.K, Delta_t=1.0 / args.rate,
-                    lambda_=args.lambda_, sigma=args.sigma, tau=args.tau, a_max=args.amax, v_max=args.vmax,
-                    Q_p=args.Q_p, Q_v=args.Q_v, q_c=args.q_c, mu=args.mu, seed=args.seed)
+    options = dict(M=args.M, K=args.K, Delta_t=1.0 / args.rate, lambda_=args.lambda_, sigma=args.sigma,
+                   tau=args.tau, a_max=args.amax, v_max=args.vmax, seed=args.seed)
+    ref = mppi = None
+    if args.cost == 'progress':
+        mppi = MPPI(track, **options)
+    elif args.cost in ('tracking', 'contour'):
+        from comparacion.contour import MPPIContour
+        from comparacion.reference import Reference
+        from comparacion.tracking import MPPITracking
+        ref = Reference(Track(gates), v_max=args.ref_vmax, a_max=args.ref_amax)
+        if args.cost == 'tracking':
+            mppi = MPPITracking(track, ref, Q_p=args.Q_p, Q_v=args.Q_v, **options)
+        else:
+            mppi = MPPIContour(track, ref, q_c=args.q_c, mu=args.mu, **options)
     move = None
     if args.move_gate:
         move = (args.move_gate - 1, np.array(args.move_offset, float), args.move_at)

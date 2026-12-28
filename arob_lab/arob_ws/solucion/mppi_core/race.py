@@ -54,8 +54,8 @@ class Race:
             self.t_end = t
 
     def record(self, t, p, v, u, ms):
-        """One row of the log per control step, with the distance to the reference path (dev)
-        and to the reference point of that time (terr)."""
+        """One row of the log per control step. If the controller has a reference, with the distance to
+        its path (dev) and to its point at that time (terr)."""
         dev = terr = float('nan')
         if self.ref is not None:
             self.i_dev, dev = self.ref.project(p, self.i_dev, back=40, ahead=120)

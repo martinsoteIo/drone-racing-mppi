@@ -17,7 +17,7 @@ import argparse, json, os, re, shlex, signal, subprocess, sys, tempfile, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from mppi_core.gates import DATA_DIR as DATA   # noqa: E402  (~/arob_ws/src/arob_lab_drones/data or $AROB_WS/...)
-from mppi_core.mppi import COSTS               # noqa: E402
+from mppi_core.options import COSTS            # noqa: E402
 LISTS = ('gates.txt', 'gates_2.txt')
 P3_FILE = os.path.join(HERE, 'practica3', 'drone_race.py')   # the lab 3 node that E2 flies
 

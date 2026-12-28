@@ -1,4 +1,4 @@
-"""Minimum-snap polynomials through a list of waypoints."""
+"""Minimum-snap polynomials through a list of waypoints, to compute the reference trajectory."""
 import math
 import numpy as np
 

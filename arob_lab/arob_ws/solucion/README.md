@@ -2,42 +2,51 @@
 
 Practical work for Autonomous Robots (University of Zaragoza, 2026–27): a ROS 2 node that flies the drone race of lab 3 with MPPI. It implements F. Zhao, X. Guan and S. Li, *Beyond Reference Trajectories: A Waypoint-Based Model Predictive Path Integral Control for Agile Drone Racing* (ICRA 2026, [arXiv:2509.14726](https://arxiv.org/abs/2509.14726)). As in the paper, the same controller runs with three costs:
 
-| `--cost` | What it rewards | What it needs |
-|---|---|---|
-| `progress` | getting closer to the next gate (the method of the paper) | only the gates |
-| `tracking` | staying on the reference point of each instant | a minimum-snap reference |
-| `contour` | staying on the reference path and advancing along it | the path of the same reference |
+| `--cost` | What it rewards | What it needs | Role |
+|---|---|---|---|
+| `progress` | getting closer to the next gate | only the gates | the method of the paper |
+| `tracking` | staying on the reference point of each instant | a trajectory computed before the race | comparison |
+| `contour` | staying on the reference path and advancing along it | the path of the same trajectory | comparison |
 
 The node reads the drone pose and velocity and sends velocity commands to Aerostack2 at 20 Hz. The paper commands the thrust of each rotor on a full quadrotor model; here the rollouts use a point mass whose velocity follows the command with a first-order lag (τ = 1.0 s, a ≤ 1.5 m/s²), identified from Gazebo logs.
 
 ## Files
 
-| File | Purpose |
-|---|---|
-| `drone_race_mppi.py` | ROS 2 node: one race with the chosen cost. `--cost watch` controls nothing and only times another controller. |
-| `mppi_core/` | The controller and the race logic, without ROS: one file per class (see below). |
-| `sim_offline.py` | The same race without ROS or Gazebo, for quick checks. |
-| `run_experiments.py` | Flies every experiment back to back and saves one `.json`, `.csv` and `.log` per race. |
-| `analyze.py` | Turns the results into tables (`results/resumen.md`) and figures. |
-| `resultados/` | Our results: tables, figures and the files of every race. |
-| `identify.py` | Fits the drone model to the `.csv` of a race. |
-| `entorno.sh` | Starts and stops the simulation from a terminal. |
-| `practica3/drone_race.py` | The lab 3 node timed in E2: minimum snap with optimised segment times and a velocity controller with feed-forward. The node in `src/arob_lab_drones` is another version, which plans the same gates at a constant 0.9 m/s. |
-
-Inside `mppi_core/`:
+**The method, `mppi_core/`.** It only knows where the gates are.
 
 | File | Contents |
 |---|---|
 | `gates.py` | The gates: coordinates of the two circuits, take-off point and reading of gates files. |
 | `track.py` | Class `Track`: geometry of the gates and crossing test. |
 | `model.py` | Model of the drone used in the rollouts. |
-| `min_snap.py` | Minimum-snap polynomials. |
-| `reference.py` | Class `Reference`: minimum-snap reference of the tracking and contouring costs. |
-| `mppi.py` | Class `MPPI`: sampling and the three costs. |
+| `mppi.py` | Class `MPPI`: the controller, with the gate progress cost. |
 | `race.py` | Class `Race`: gate counter, times and metrics. |
 | `options.py` | Command-line options shared by the node and the simulator, and the files of each race. |
 
-Variables and options have the names of the paper (M, K, λ, Σ, U*, J, w, p_gate, Q, q_c, μ, θ); the list of symbols is at the top of `mppi.py`.
+**The comparison, `comparacion/`.** Two controllers that follow a trajectory computed before the race. They are the same MPPI with another cost. The method does not use anything from here: gate progress still races if the folder is deleted.
+
+| File | Contents |
+|---|---|
+| `tracking.py` | Class `MPPITracking`: trajectory tracking. |
+| `contour.py` | Class `MPPIContour`: contouring control. |
+| `reference.py` | Class `Reference`: the trajectory that both follow. |
+| `min_snap.py` | Minimum-snap polynomials, to compute that trajectory. |
+
+`practica3/drone_race.py` is the other rival, the lab 3 node timed in E2: minimum snap with optimised segment times and a velocity controller with feed-forward. The node in `src/arob_lab_drones` is another version, which plans the same gates at a constant 0.9 m/s.
+
+**Scripts and results**
+
+| File | Purpose |
+|---|---|
+| `drone_race_mppi.py` | ROS 2 node: one race with the chosen cost. `--cost watch` controls nothing and only times another controller. |
+| `sim_offline.py` | The same race without ROS or Gazebo, for quick checks. |
+| `run_experiments.py` | Flies every experiment back to back and saves one `.json`, `.csv` and `.log` per race. |
+| `analyze.py` | Turns the results into tables (`results/resumen.md`) and figures. |
+| `identify.py` | Fits the drone model to the `.csv` of a race. |
+| `entorno.sh` | Starts and stops the simulation from a terminal. |
+| `resultados/` | Our results: tables, figures and the files of every race. |
+
+Variables and options have the names of the paper (M, K, λ, Σ, U*, J, w, p_gate, Q, q_c, μ, θ); the list of symbols is at the top of `mppi_core/mppi.py`, and those of the other two costs are in their classes.
 
 ## Run it
 

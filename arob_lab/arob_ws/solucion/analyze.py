@@ -12,7 +12,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mppi_core.gates import GATES           # noqa: E402
-from mppi_core.reference import Reference   # noqa: E402
+from comparacion.reference import Reference # noqa: E402
 from mppi_core.track import Track           # noqa: E402
 
 NAMES = {'progress': 'Progreso de puerta', 'tracking': 'Seguimiento', 'contour': 'Contorno', 'watch': 'Práctica 3'}
@@ -79,6 +79,8 @@ def load(folder):
         js['config'] = re.sub(r'_(s|r)\d+$', '', js['run'])
         js['csv'] = path[:-5] + '.csv'
         js['overrun'] = overrun_of(js)
+        if js.get('dev_mean') is None:
+            js['dev_mean'] = deviation(js)
         reason = why_excluded(js)
         if reason:
             js['reason'] = reason
@@ -99,6 +101,26 @@ def log_of(js):
         return None
     d = np.genfromtxt(js['csv'], delimiter=',', names=True)
     return d if d.size > 1 else None
+
+
+REFERENCES = {}        # computed once per circuit and limits
+
+
+def deviation(js):
+    """Mean distance from the path flown to the minimum-snap reference of the same circuit. Tracking and
+    contour save it during the race. Gate progress and lab 3 fly without that reference, so it is
+    computed here, from the log."""
+    gates, d = gates_of(js), log_of(js)
+    if not gates or d is None:
+        return None
+    key = (tuple(tuple(g) for g in gates), js.get('ref_vmax') or 3.0, js.get('ref_amax') or 1.5)
+    if key not in REFERENCES:
+        REFERENCES[key] = Reference(Track(gates), v_max=key[1], a_max=key[2])
+    ref, i_theta, dist = REFERENCES[key], 0, []
+    for p in np.column_stack([d['x'], d['y'], d['z']]):
+        i_theta, e = ref.project(p, i_theta, back=40, ahead=120)
+        dist.append(e)
+    return round(float(np.mean(dist)), 3)
 
 
 def lap(js):
