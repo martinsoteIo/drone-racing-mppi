@@ -1,0 +1,3 @@
+# the scripts run in the Linux container, also when the repository is cloned on Windows
+*.sh text eol=lf
+*.py text eol=lf
