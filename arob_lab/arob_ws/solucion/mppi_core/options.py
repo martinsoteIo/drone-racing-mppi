@@ -10,7 +10,7 @@ from .mppi import MPPI
 from .race import Race
 from .track import Track
 
-COSTS = ('progress', 'tracking', 'contour')      # progress is the method; the others, the comparison
+COSTS = ('progress', 'tracking', 'contour')      # those of the paper: progress is the method; the others, the comparison
 
 
 def add_args(ap):
@@ -18,8 +18,9 @@ def add_args(ap):
     the one they had before, still valid (e.g. --mu and --w-prog)."""
     ap.add_argument('--gates', default=os.path.join(DATA_DIR, 'gates.txt'),
                     help='gates file (x y z yaw per line)')
-    ap.add_argument('--cost', default='progress', choices=list(COSTS) + ['watch'],
-                    help='progress (reference-free), tracking, contour; watch = only time another controller')
+    ap.add_argument('--cost', default='progress', choices=list(COSTS) + ['3j', 'watch'],
+                    help='progress (reference-free), tracking, contour; 3j = the three added up; '
+                         'watch = only time another controller')
     ap.add_argument('--M', '--samples', dest='M', type=int, default=1024, help='number of samples')
     ap.add_argument('--K', '--horizon', dest='K', type=int, default=30, help='horizon (steps of 1/rate s)')
     ap.add_argument('--rate', type=float, default=20.0, help='control rate (Hz); Delta_t = 1/rate')
@@ -30,6 +31,8 @@ def add_args(ap):
     ap.add_argument('--Q-v', '--w-track-v', dest='Q_v', type=float, default=0.5, help='tracking: weight of the velocity')
     ap.add_argument('--q-c', '--w-cont', dest='q_c', type=float, default=20.0, help='contour: weight of the contouring error')
     ap.add_argument('--mu', '--w-prog', dest='mu', type=float, default=64.0, help='contour: reward for progress (per metre)')
+    ap.add_argument('--alpha', type=float, nargs=3, default=(1.0, 0.0001, 0.003),
+                    metavar=('GATE', 'TRACK', 'CONTOUR'), help='3j: weights of J_gate, J_track and J_contour')
     ap.add_argument('--tau', type=float, default=1.0, help='model: velocity time constant (s), identified')
     ap.add_argument('--amax', type=float, default=1.5, help='model: acceleration limit (m/s^2), identified')
     ap.add_argument('--vmax', type=float, default=3.0, help='speed limit of the commands (m/s)')
@@ -56,20 +59,24 @@ def build(args, gates):
     ref = mppi = None
     if args.cost == 'progress':
         mppi = MPPI(track, **options)
-    elif args.cost in ('tracking', 'contour'):
+    elif args.cost in ('tracking', 'contour', '3j'):
+        from comparacion.mppi_3j import MPPI3J
         from comparacion.contour import MPPIContour
         from comparacion.reference import Reference
         from comparacion.tracking import MPPITracking
         ref = Reference(Track(gates), v_max=args.ref_vmax, a_max=args.ref_amax)
         if args.cost == 'tracking':
             mppi = MPPITracking(track, ref, Q_p=args.Q_p, Q_v=args.Q_v, **options)
-        else:
+        elif args.cost == 'contour':
             mppi = MPPIContour(track, ref, q_c=args.q_c, mu=args.mu, **options)
+        else:
+            mppi = MPPI3J(track, ref, alpha=args.alpha, Q_p=args.Q_p, Q_v=args.Q_v, q_c=args.q_c, mu=args.mu,
+                          **options)
     move = None
     if args.move_gate:
         move = (args.move_gate - 1, np.array(args.move_offset, float), args.move_at)
     race = Race(track, ref=ref, finish_radius=args.finish_radius, timeout=args.timeout,
-                skip_on_miss=args.cost in ('tracking', 'contour', 'watch'), move=move)
+                skip_on_miss=args.cost in ('tracking', 'contour', '3j', 'watch'), move=move)
     return track, ref, mppi, race
 
 
@@ -81,7 +88,8 @@ def run_info(args, gates=None):
                 gates_file=os.path.basename(args.gates), move_gate=args.move_gate,
                 move_offset=list(args.move_offset) if args.move_gate else None,
                 move_at=args.move_at if args.move_gate else None, tag=args.tag,
-                ref_vmax=args.ref_vmax, ref_amax=args.ref_amax)
+                ref_vmax=args.ref_vmax, ref_amax=args.ref_amax,
+                alpha=list(args.alpha) if args.cost == '3j' else None)
 
 
 def write_outputs(prefix, summary, log):
