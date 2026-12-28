@@ -1,0 +1,106 @@
+{
+ "ok": true,
+ "arrived": true,
+ "lap_time": 17.548,
+ "lap_time_exit": 16.652,
+ "t_exit": 0.896,
+ "gates_ok": 5,
+ "misses": 0,
+ "n_gates": 5,
+ "gate_err_mean": 0.385,
+ "gate_err_max": 0.593,
+ "v_max": 2.072,
+ "v_mean": 1.175,
+ "dev_mean": 0.501,
+ "dev_max": 1.334,
+ "terr_mean": 3.309,
+ "compute_ms_median": 25.64,
+ "compute_ms_p95": 38.52,
+ "overrun_frac": 0.009,
+ "control_period_median": 0.048,
+ "control_period_p95": 0.052,
+ "log_rows": 350,
+ "events": [
+  [
+   "gate",
+   1,
+   1.836,
+   0.382
+  ],
+  [
+   "gate",
+   2,
+   5.284,
+   0.37
+  ],
+  [
+   "gate",
+   3,
+   7.376,
+   0.378
+  ],
+  [
+   "gate",
+   4,
+   9.832,
+   0.2
+  ],
+  [
+   "gate",
+   5,
+   13.728,
+   0.593
+  ]
+ ],
+ "gates": [
+  [
+   0.0,
+   1.0,
+   2.0,
+   1.5708
+  ],
+  [
+   4.0,
+   2.0,
+   4.0,
+   0.0
+  ],
+  [
+   4.0,
+   2.0,
+   2.0,
+   3.14
+  ],
+  [
+   4.0,
+   -2.0,
+   2.0,
+   -1.1
+  ],
+  [
+   1.0,
+   -3.0,
+   4.0,
+   1.0
+  ]
+ ],
+ "cost": "progress",
+ "samples": 1024,
+ "horizon": 30,
+ "rate": 20.0,
+ "lam": 0.5,
+ "sigma": 1.2,
+ "tau": 1.0,
+ "amax": 1.5,
+ "vmax": 3.0,
+ "seed": 3,
+ "gates_file": "gates_2.txt",
+ "move_gate": 0,
+ "move_offset": null,
+ "move_at": null,
+ "tag": "E1/progress_gates_2_s3",
+ "ref_vmax": 3.0,
+ "ref_amax": 1.5,
+ "simulator": "gazebo",
+ "ref_duration": 26.3
+}

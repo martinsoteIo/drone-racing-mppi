@@ -1,0 +1,53 @@
+# E2: lab 3 in velocity mode on gates.txt: /usr/bin/python3 /tmp/p3_gates.py --vel-control
+[INFO] [1797620048.179067028] [drone_race_mppi]: Drone already flying: no take-off
+[INFO] [1797620051.012392220] [drone_race_mppi]: Drone hovering at the take-off point (0, 0, 1) in position mode
+[INFO] [1797620055.524387366] [drone_race_mppi]: Watch mode: waiting for the drone at the take-off point...
+[INFO] [1797620056.553132042] [drone_race_mppi]: Drone at the take-off point: timing starts when it leaves it
+[INFO] [1797620058.375840056] [drone_race_node]: Read 4 gates from /root/arob_ws/src/arob_lab_drones/data/gates.txt
+[INFO] [1797620058.985298814] [drone_race_node]: Optimising segment times (initial race: 19.19 s, acceleration below 2.00 m/s2 and jerk below 1.30 m/s3)...
+[INFO] [1797620066.455347110] [drone_race_node]: Trajectory: 16.33 s (optimised from 19.19 s, worst predicted gate crossing 0.39 m from its centre)
+[INFO] [1797620066.585012027] [drone0.drone0_interface]: Starting drone0
+[INFO] [1797620067.142497799] [drone0.drone0_interface]: drone0 interface initialized
+[ERROR] [1797620067.886129107] [drone0.drone0_interface]: Service returned failure
+[ERROR] [1797620068.958110853] [drone0.drone0_interface]: Service returned failure
+[WARN] [1797620069.138807261] [drone0.drone0_interface]: Goal Rejected
+[INFO] [1797620070.143929332] [drone_race_node]: Controlling drone in VELOCITY mode
+[INFO] [1797620070.222013625] [drone_race_node]: SetControlMode call success=True
+[INFO] [1797620073.250115635] [drone_race_mppi]: Race started: cost=watch, 4 gates, M=1024, K=30, 20 Hz
+[INFO] [1797620074.658637399] [drone_race_mppi]: Gate 1/4 at t=1.40 s, 0.23 m from its centre
+[INFO] [1797620074.695238834] [drone_race_node]: Gate 1/4 crossed at t = 2.46 s (+2.46 s since the previous one), 0.27 m from its centre
+[INFO] [1797620077.674239452] [drone_race_node]: Gate 2/4 crossed at t = 5.41 s (+2.95 s since the previous one), 0.65 m from its centre
+[INFO] [1797620077.679991777] [drone_race_mppi]: Gate 2/4 at t=4.39 s, 0.65 m from its centre
+[INFO] [1797620081.047801200] [drone_race_mppi]: Gate 3/4 at t=7.73 s, 0.19 m from its centre
+[INFO] [1797620081.064531006] [drone_race_node]: Gate 3/4 crossed at t = 8.76 s (+3.35 s since the previous one), 0.17 m from its centre
+[INFO] [1797620084.500014912] [drone_race_mppi]: Gate 4/4 at t=11.14 s, 0.29 m from its centre
+[INFO] [1797620084.501153542] [drone_race_node]: Gate 4/4 crossed at t = 12.16 s (+3.40 s since the previous one), 0.29 m from its centre
+[INFO] [1797620087.223820427] [drone_race_node]: RACE COMPLETED: back at the hover position after all the gates. Total time: 14.86 s
+[INFO] [1797620087.260265737] [drone_race_mppi]: RESULT OK: lap 13.824 s (race 13.824 s), gates 4/4, misses 0, gate error mean/max 0.34/0.649 m, compute None/None ms (median/p95)
+Exception ignored in: <function Future.__del__ at 0x727ad79a35b0>
+Traceback (most recent call last):
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/task.py", line 56, in __del__
+    if self._exception is not None and not self._exception_fetched:
+KeyboardInterrupt: 
+Drone Race Node launched
+Initializing Aerostack Drone
+Offboard
+Arm
+Take Off
+Drone ready to fly
+Traceback (most recent call last):
+  File "/tmp/p3_gates.py", line 893, in <module>
+    main()
+  File "/tmp/p3_gates.py", line 888, in main
+    rclpy.spin(node)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+    executor.spin_once()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 657, in _wait_for_ready_callbacks
+    wait_set = _rclpy.WaitSet(
+rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130

@@ -18,7 +18,8 @@ The node reads the drone pose and velocity and sends velocity commands to Aerost
 | `mppi_core.py` | MPPI, the three costs, the minimum-snap reference and the race logic (gates, times, metrics). No ROS. |
 | `sim_offline.py` | The same race without ROS or Gazebo, for quick checks. |
 | `run_experiments.py` | Flies every experiment back to back and saves one `.json`, `.csv` and `.log` per race. |
-| `analyze.py` | Turns the results into tables (`resumen.md`) and figures. |
+| `analyze.py` | Turns the results into tables (`results/resumen.md`) and figures. |
+| `resultados/` | Our results: tables, figures and the files of every race. |
 | `identify.py` | Fits the drone model to the `.csv` of a race. |
 | `entorno.sh` | Starts and stops the simulation from a terminal. |
 | `practica3/drone_race.py` | The lab 3 node timed in E2: minimum snap with optimised segment times and a velocity controller with feed-forward. The node in `src/arob_lab_drones` is another version, which plans the same gates at a constant 0.9 m/s. |
@@ -76,3 +77,5 @@ Mean lap time and mean gate error, over the successful laps for the lap time:
 | Lab 3 node, tuned for each circuit | 13.8 s, 0.32 m | 14.9 s, 0.28 m |
 
 When gate 2 moves 1 m during the race (E6), gate progress still crosses it in 2 of 2 races; tracking and contouring miss it in 2 of 2.
+
+The tables of every experiment are in [`resultados/resumen.md`](resultados/resumen.md) (in Spanish), next to the figures and the files of each race. New runs are saved in `results/`, so they do not mix with these. In E6, `contour_s1` and `tracking_s2` overran the control cycle and were flown again; the files of the repeated races are still to be added.

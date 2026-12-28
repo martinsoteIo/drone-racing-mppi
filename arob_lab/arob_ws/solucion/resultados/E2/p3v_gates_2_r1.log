@@ -1,0 +1,50 @@
+# E2: lab 3 in velocity mode on gates_2.txt: /usr/bin/python3 /tmp/p3_gates_2.py --vel-control
+[INFO] [1797620151.456948339] [drone_race_mppi]: Drone already flying: no take-off
+[INFO] [1797620158.515542729] [drone_race_mppi]: Drone hovering at the take-off point (0, 0, 1) in position mode
+[INFO] [1797620163.619882728] [drone_race_mppi]: Watch mode: waiting for the drone at the take-off point...
+[INFO] [1797620164.637874626] [drone_race_mppi]: Drone at the take-off point: timing starts when it leaves it
+[INFO] [1797620165.880335704] [drone_race_node]: Read 5 gates from /root/arob_ws/src/arob_lab_drones/data/gates_2.txt
+[INFO] [1797620166.475622006] [drone_race_node]: Optimising segment times (initial race: 18.99 s, acceleration below 2.00 m/s2 and jerk below 1.30 m/s3)...
+[INFO] [1797620173.371160422] [drone_race_node]: Trajectory: 17.46 s (optimised from 18.99 s, worst predicted gate crossing 0.43 m from its centre)
+[INFO] [1797620173.502196205] [drone0.drone0_interface]: Starting drone0
+[INFO] [1797620174.078445515] [drone0.drone0_interface]: drone0 interface initialized
+[ERROR] [1797620174.617833834] [drone0.drone0_interface]: Service returned failure
+[ERROR] [1797620175.681800035] [drone0.drone0_interface]: Service returned failure
+[WARN] [1797620175.852447195] [drone0.drone0_interface]: Goal Rejected
+[INFO] [1797620176.858073172] [drone_race_node]: Controlling drone in VELOCITY mode
+[INFO] [1797620177.007765032] [drone_race_node]: SetControlMode call success=True
+[INFO] [1797620179.892627725] [drone_race_mppi]: Race started: cost=watch, 5 gates, M=1024, K=30, 20 Hz
+[INFO] [1797620180.843024173] [drone_race_mppi]: Gate 1/5 at t=0.94 s, 0.40 m from its centre
+[INFO] [1797620180.843449282] [drone_race_node]: Gate 1/5 crossed at t = 1.81 s (+1.81 s since the previous one), 0.40 m from its centre
+[INFO] [1797620183.526188198] [drone_race_mppi]: Gate 2/5 at t=3.61 s, 0.27 m from its centre
+[INFO] [1797620183.568489073] [drone_race_node]: Gate 2/5 crossed at t = 4.51 s (+2.70 s since the previous one), 0.25 m from its centre
+[INFO] [1797620185.951326882] [drone_race_node]: Gate 3/5 crossed at t = 6.86 s (+2.35 s since the previous one), 0.14 m from its centre
+[INFO] [1797620185.951606255] [drone_race_mppi]: Gate 3/5 at t=6.00 s, 0.13 m from its centre
+[INFO] [1797620188.872878732] [drone_race_node]: Gate 4/5 crossed at t = 9.76 s (+2.90 s since the previous one), 0.15 m from its centre
+[INFO] [1797620188.881833963] [drone_race_mppi]: Gate 4/5 at t=8.90 s, 0.17 m from its centre
+[INFO] [1797620192.859767405] [drone_race_mppi]: Gate 5/5 at t=12.85 s, 0.45 m from its centre
+[INFO] [1797620192.904193984] [drone_race_node]: Gate 5/5 crossed at t = 13.76 s (+4.00 s since the previous one), 0.56 m from its centre
+[INFO] [1797620194.995026849] [drone_race_node]: RACE COMPLETED: back at the hover position after all the gates. Total time: 15.81 s
+[INFO] [1797620195.024840824] [drone_race_mppi]: RESULT OK: lap 14.924 s (race 14.924 s), gates 5/5, misses 0, gate error mean/max 0.284/0.449 m, compute None/None ms (median/p95)
+Drone Race Node launched
+Initializing Aerostack Drone
+Offboard
+Arm
+Take Off
+Drone ready to fly
+Traceback (most recent call last):
+  File "/tmp/p3_gates_2.py", line 893, in <module>
+    main()
+  File "/tmp/p3_gates_2.py", line 888, in main
+    rclpy.spin(node)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+    executor.spin_once()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 681, in _wait_for_ready_callbacks
+    wait_set.wait(timeout_nsec)
+KeyboardInterrupt

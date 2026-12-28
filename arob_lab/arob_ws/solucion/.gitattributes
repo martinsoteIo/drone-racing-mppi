@@ -1,3 +1,4 @@
-# the scripts run in the Linux container, also when the repository is cloned on Windows
-*.sh text eol=lf
-*.py text eol=lf
+# LF line endings also on Windows: the scripts run in a Linux container
+* text=auto eol=lf
+# the files of our races, exactly as they were written
+resultados/** -text

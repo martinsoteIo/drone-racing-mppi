@@ -1,0 +1,7 @@
+[INFO] [1797528122.528653574] [drone_race_mppi]: Drone already flying: no take-off
+[INFO] [1797528123.861885795] [drone_race_mppi]: Race started: cost=progress, 4 gates, M=256, K=30, 20 Hz
+[INFO] [1797528126.319924130] [drone_race_mppi]: Gate 1/4 at t=2.45 s, 0.25 m from its centre
+[INFO] [1797528128.931117470] [drone_race_mppi]: Gate 2/4 at t=4.98 s, 0.60 m from its centre
+[INFO] [1797528131.600966627] [drone_race_mppi]: Gate 3/4 at t=7.60 s, 0.63 m from its centre
+[INFO] [1797528133.716829094] [drone_race_mppi]: Gate 4/4 at t=9.67 s, 0.73 m from its centre
+[INFO] [1797528138.279691657] [drone_race_mppi]: RESULT OK: lap 13.192 s (race 14.064 s), gates 4/4, misses 0, gate error mean/max 0.553/0.729 m, compute 9.97/16.0 ms (median/p95)

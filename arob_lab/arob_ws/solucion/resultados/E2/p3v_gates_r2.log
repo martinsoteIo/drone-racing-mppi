@@ -1,0 +1,48 @@
+# E2: lab 3 in velocity mode on gates.txt: /usr/bin/python3 /tmp/p3_gates.py --vel-control
+[INFO] [1797620097.789205065] [drone_race_mppi]: Drone already flying: no take-off
+[INFO] [1797620106.808150760] [drone_race_mppi]: Drone hovering at the take-off point (0, 0, 1) in position mode
+[INFO] [1797620112.783168397] [drone_race_mppi]: Watch mode: waiting for the drone at the take-off point...
+[INFO] [1797620113.786101752] [drone_race_mppi]: Drone at the take-off point: timing starts when it leaves it
+[INFO] [1797620114.271742367] [drone_race_node]: Read 4 gates from /root/arob_ws/src/arob_lab_drones/data/gates.txt
+[INFO] [1797620114.921029129] [drone_race_node]: Optimising segment times (initial race: 19.19 s, acceleration below 2.00 m/s2 and jerk below 1.30 m/s3)...
+[INFO] [1797620121.799189853] [drone_race_node]: Trajectory: 16.33 s (optimised from 19.19 s, worst predicted gate crossing 0.39 m from its centre)
+[INFO] [1797620121.908939300] [drone0.drone0_interface]: Starting drone0
+[INFO] [1797620122.481753893] [drone0.drone0_interface]: drone0 interface initialized
+[ERROR] [1797620123.178185242] [drone0.drone0_interface]: Service returned failure
+[ERROR] [1797620124.241815629] [drone0.drone0_interface]: Service returned failure
+[WARN] [1797620124.406377544] [drone0.drone0_interface]: Goal Rejected
+[INFO] [1797620125.410480256] [drone_race_node]: Controlling drone in VELOCITY mode
+[INFO] [1797620125.483099787] [drone_race_node]: SetControlMode call success=True
+[INFO] [1797620128.511562909] [drone_race_mppi]: Race started: cost=watch, 4 gates, M=1024, K=30, 20 Hz
+[INFO] [1797620129.899363932] [drone_race_mppi]: Gate 1/4 at t=1.38 s, 0.20 m from its centre
+[INFO] [1797620129.931132967] [drone_race_node]: Gate 1/4 crossed at t = 2.43 s (+2.43 s since the previous one), 0.22 m from its centre
+[INFO] [1797620132.957804466] [drone_race_mppi]: Gate 2/4 at t=4.42 s, 0.53 m from its centre
+[INFO] [1797620132.993807134] [drone_race_node]: Gate 2/4 crossed at t = 5.48 s (+3.05 s since the previous one), 0.48 m from its centre
+[INFO] [1797620136.345666931] [drone_race_mppi]: Gate 3/4 at t=7.77 s, 0.17 m from its centre
+[INFO] [1797620136.385650968] [drone_race_node]: Gate 3/4 crossed at t = 8.83 s (+3.35 s since the previous one), 0.14 m from its centre
+[INFO] [1797620139.738477393] [drone_race_mppi]: Gate 4/4 at t=11.11 s, 0.27 m from its centre
+[INFO] [1797620139.785372778] [drone_race_node]: Gate 4/4 crossed at t = 12.18 s (+3.35 s since the previous one), 0.24 m from its centre
+[INFO] [1797620142.506986343] [drone_race_node]: RACE COMPLETED: back at the hover position after all the gates. Total time: 14.88 s
+[INFO] [1797620142.569490206] [drone_race_mppi]: RESULT OK: lap 13.86 s (race 13.86 s), gates 4/4, misses 0, gate error mean/max 0.291/0.531 m, compute None/None ms (median/p95)
+Drone Race Node launched
+Initializing Aerostack Drone
+Offboard
+Arm
+Take Off
+Drone ready to fly
+Traceback (most recent call last):
+  File "/tmp/p3_gates.py", line 893, in <module>
+    main()
+  File "/tmp/p3_gates.py", line 888, in main
+    rclpy.spin(node)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+    executor.spin_once()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 681, in _wait_for_ready_callbacks
+    wait_set.wait(timeout_nsec)
+KeyboardInterrupt
