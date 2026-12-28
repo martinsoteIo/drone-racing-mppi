@@ -16,8 +16,8 @@ import argparse, json, os, re, shlex, signal, subprocess, sys, tempfile, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from mppi_core import DATA_DIR as DATA   # noqa: E402  (~/arob_ws/src/arob_lab_drones/data or $AROB_WS/...)
-COSTS = ('progress', 'tracking', 'contour')
+from mppi_core.gates import DATA_DIR as DATA   # noqa: E402  (~/arob_ws/src/arob_lab_drones/data or $AROB_WS/...)
+from mppi_core.mppi import COSTS               # noqa: E402
 LISTS = ('gates.txt', 'gates_2.txt')
 P3_FILE = os.path.join(HERE, 'practica3', 'drone_race.py')   # the lab 3 node that E2 flies
 
@@ -32,14 +32,14 @@ def experiments(n_seeds, p3_mode='velocity'):
                [dict(name=f"{'p3v' if p3_mode == 'velocity' else 'p3'}_{g[:-4]}_r{s}", p3=True, gates=g)
                 for g in LISTS for s in S2])
     E['E3'] = ('Número de muestras M (progreso de puerta, gates.txt)',
-               [dict(name=f'M{m}_s{s}', cost='progress', gates='gates.txt', samples=m, seed=s)
+               [dict(name=f'M{m}_s{s}', cost='progress', gates='gates.txt', M=m, seed=s)
                 for m in (128, 256, 512, 1024, 2048) for s in S])
     E['E4'] = ('Parámetros del MPPI, uno cada vez (progreso de puerta, gates.txt)',
-               [dict(name=f'lam{v}_s{s}', cost='progress', gates='gates.txt', lam=v, seed=s)
+               [dict(name=f'lam{v}_s{s}', cost='progress', gates='gates.txt', lambda_=v, seed=s)
                 for v in (0.1, 0.25, 1.0, 2.0) for s in S2] +
                [dict(name=f'sigma{v}_s{s}', cost='progress', gates='gates.txt', sigma=v, seed=s)
                 for v in (0.6, 0.9, 1.6, 2.4) for s in S2] +
-               [dict(name=f'K{v}_s{s}', cost='progress', gates='gates.txt', horizon=v, seed=s)
+               [dict(name=f'K{v}_s{s}', cost='progress', gates='gates.txt', K=v, seed=s)
                 for v in (10, 20, 40, 60) for s in S2])
     E['E6'] = ('Puerta 2 desplazada 1 m en y en t = 1 s, sin replanificar (gates.txt)',
                [dict(name=f'{c}_s{s}', cost=c, gates='gates.txt', seed=s, move_gate=2,
@@ -47,13 +47,13 @@ def experiments(n_seeds, p3_mode='velocity'):
     E['E7'] = ('Agresividad de los métodos con referencia (gates.txt)',
                [dict(name=f'tracking_ref_amax{a}_s{s}', cost='tracking', gates='gates.txt', ref_amax=a, seed=s)
                 for a in (2.0, 3.0) for s in S2] +
-               [dict(name=f'contour_wprog{w}_s{s}', cost='contour', gates='gates.txt', w_prog=w, seed=s)
-                for w in (32, 128) for s in S2])
+               [dict(name=f'contour_wprog{mu}_s{s}', cost='contour', gates='gates.txt', mu=mu, seed=s)
+                for mu in (32, 128) for s in S2])
     return E
 
 
-OPT = dict(samples='--samples', horizon='--horizon', lam='--lam', sigma='--sigma', ref_amax='--ref-amax',
-           w_prog='--w-prog', move_gate='--move-gate', move_at='--move-at')
+OPT = dict(M='--M', K='--K', lambda_='--lambda', sigma='--sigma', mu='--mu', ref_amax='--ref-amax',
+           move_gate='--move-gate', move_at='--move-at')
 
 
 def race_cmd(script, run, gates_path, prefix, tag, extra):

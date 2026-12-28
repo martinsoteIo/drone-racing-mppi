@@ -11,7 +11,7 @@ Three costs inside the same MPPI, as in Zhao, Guan and Li (ICRA 2026):
 
 The drone takes off if it is on the ground, goes to the take-off point (0, 0, 1) in position mode,
 switches to speed control in the earth frame and, at --rate Hz, publishes the first velocity of the
-MPPI sequence on /drone0/motion_reference/twist. At the end it hovers at (0, 0, 1) in position mode,
+MPPI sequence (u_0) on /drone0/motion_reference/twist. At the end it hovers at (0, 0, 1) in position mode,
 so the next run can start right away. With --out it writes <out>.json (summary) and <out>.csv (log).
 
   python3 drone_race_mppi.py --gates /root/arob_ws/src/arob_lab_drones/data/gates.txt --cost progress
@@ -28,7 +28,8 @@ from visualization_msgs.msg import Marker, MarkerArray
 from std_msgs.msg import ColorRGBA
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from mppi_core import START, add_args, build, read_gates, run_info, write_outputs   # noqa: E402
+from mppi_core.gates import START, read_gates                                      # noqa: E402
+from mppi_core.options import add_args, build, run_info, write_outputs             # noqa: E402
 
 try:                                    # present in the lab image
     from as2_msgs.srv import SetControlMode
@@ -194,15 +195,16 @@ class DroneRaceMPPI(Node):
     def draw_gates(self):
         arr = MarkerArray()
         h = self.track.half
-        for i, (c, ly) in enumerate(zip(self.track.c, self.track.ly)):
-            pts = [c + a * ly + np.array([0, 0, b]) for a, b in ((h, h), (-h, h), (-h, -h), (h, -h), (h, h))]
+        for i, (p_gate, lateral) in enumerate(zip(self.track.p_gate, self.track.lateral)):
+            pts = [p_gate + a * lateral + np.array([0, 0, b])
+                   for a, b in ((h, h), (-h, h), (-h, -h), (h, -h), (h, h))]
             arr.markers.append(self.line('mppi_gates', i, pts, (0.0, 1.0, 0.0, 1.0), 0.05))
         self.pub_gates.publish(arr)
 
     def draw_reference(self):
         if self.args.cost in ('tracking', 'contour'):
             arr = MarkerArray()
-            arr.markers.append(self.line('mppi_reference', 0, self.ref.path[::4], (0.6, 0.6, 0.6, 0.8), 0.03))
+            arr.markers.append(self.line('mppi_reference', 0, self.ref.P_arc[::4], (0.6, 0.6, 0.6, 0.8), 0.03))
             self.pub_traj.publish(arr)
 
     def draw_prediction(self):
@@ -220,7 +222,7 @@ class DroneRaceMPPI(Node):
         self.racing = True
         self.timer = self.create_timer(1.0 / self.args.rate, self.on_timer)
         self.get_logger().info(f'Race started: cost={self.args.cost}, {self.track.N} gates, '
-                               f'M={self.args.samples}, K={self.args.horizon}, {self.args.rate:.0f} Hz')
+                               f'M={self.args.M}, K={self.args.K}, {self.args.rate:.0f} Hz')
 
     def on_timer(self):
         if self.finished or self.p is None:
@@ -244,14 +246,14 @@ class DroneRaceMPPI(Node):
             self.stop()
             return
         tic = time.perf_counter()
-        u = self.mppi.control(self.p, v, self.race.gate, t)
+        u_0 = self.mppi.control(self.p, v, self.race.gate, t)
         ms = 1e3 * (time.perf_counter() - tic)
         self.compute_ms.append(ms)
         msg = TwistStamped()
         msg.header.stamp = self.get_clock().now().to_msg(); msg.header.frame_id = 'earth'
-        msg.twist.linear.x, msg.twist.linear.y, msg.twist.linear.z = map(float, u)
+        msg.twist.linear.x, msg.twist.linear.y, msg.twist.linear.z = map(float, u_0)
         self.pub_twist.publish(msg)
-        self.race.record(t, self.p, v, u, ms)
+        self.race.record(t, self.p, v, u_0, ms)
         if len(self.race.log) % 2 == 0:
             self.draw_prediction()
 
@@ -280,7 +282,7 @@ class DroneRaceMPPI(Node):
             self.get_logger().warn(
                 f"The MPPI took longer than the {1000.0 / self.args.rate:.0f} ms cycle in "
                 f"{100 * summary['overrun_frac']:.0f} % of the iterations: the loop ran slower than "
-                f"{self.args.rate:.0f} Hz. Close RViz, minimise Gazebo or lower --samples.")
+                f"{self.args.rate:.0f} Hz. Close RViz, minimise Gazebo or lower --M.")
         return summary
 
 

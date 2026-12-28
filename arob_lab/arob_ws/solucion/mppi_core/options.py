@@ -1,0 +1,89 @@
+"""Command-line options shared by the ROS node and the offline simulator, the objects built from them
+and the files of each race."""
+import csv
+import json
+import os
+import numpy as np
+
+from .gates import DATA_DIR
+from .mppi import COSTS, MPPI
+from .race import Race
+from .reference import Reference
+from .track import Track
+
+
+def add_args(ap):
+    """The options of the controller have the names of the paper. The second name of some of them is
+    the one they had before, still valid (e.g. --mu and --w-prog)."""
+    ap.add_argument('--gates', default=os.path.join(DATA_DIR, 'gates.txt'),
+                    help='gates file (x y z yaw per line)')
+    ap.add_argument('--cost', default='progress', choices=list(COSTS) + ['watch'],
+                    help='progress (reference-free), tracking, contour; watch = only time another controller')
+    ap.add_argument('--M', '--samples', dest='M', type=int, default=1024, help='number of samples')
+    ap.add_argument('--K', '--horizon', dest='K', type=int, default=30, help='horizon (steps of 1/rate s)')
+    ap.add_argument('--rate', type=float, default=20.0, help='control rate (Hz); Delta_t = 1/rate')
+    ap.add_argument('--lambda', '--lam', dest='lambda_', type=float, default=0.5, help='temperature')
+    ap.add_argument('--sigma', type=float, default=1.2,
+                    help='standard deviation of the noise (m/s): Sigma = sigma^2 I')
+    ap.add_argument('--Q-p', '--w-track', dest='Q_p', type=float, default=4.0, help='tracking: weight of the position')
+    ap.add_argument('--Q-v', '--w-track-v', dest='Q_v', type=float, default=0.5, help='tracking: weight of the velocity')
+    ap.add_argument('--q-c', '--w-cont', dest='q_c', type=float, default=20.0, help='contour: weight of the contouring error')
+    ap.add_argument('--mu', '--w-prog', dest='mu', type=float, default=64.0, help='contour: reward for progress (per metre)')
+    ap.add_argument('--tau', type=float, default=1.0, help='model: velocity time constant (s), identified')
+    ap.add_argument('--amax', type=float, default=1.5, help='model: acceleration limit (m/s^2), identified')
+    ap.add_argument('--vmax', type=float, default=3.0, help='speed limit of the commands (m/s)')
+    ap.add_argument('--margin', type=float, default=0.2, help='safety margin inside the 1.5 m opening (m)')
+    ap.add_argument('--ref-vmax', type=float, default=3.0, help='reference: speed limit (m/s)')
+    ap.add_argument('--ref-amax', type=float, default=1.5, help='reference: acceleration limit (m/s^2)')
+    ap.add_argument('--move-gate', type=int, default=0, help='gate (1..N) moved during the race; 0 = none')
+    ap.add_argument('--move-offset', type=float, nargs=3, default=(0.0, 1.0, 0.0), metavar=('DX', 'DY', 'DZ'))
+    ap.add_argument('--move-at', type=float, default=1.0, help='race time of the move (s)')
+    ap.add_argument('--finish-radius', type=float, default=0.3)
+    ap.add_argument('--timeout', type=float, default=60.0, help='race time limit (s)')
+    ap.add_argument('--seed', type=int, default=None)
+    ap.add_argument('--out', default='', help='prefix of the .json summary and .csv log')
+    ap.add_argument('--tag', default='', help='label stored in the summary (experiment/run)')
+    return ap
+
+
+def build(args, gates):
+    """Track, reference, MPPI and race logic from the options."""
+    track = Track(gates, margin=args.margin)
+    ref = Reference(Track(gates), v_max=args.ref_vmax, a_max=args.ref_amax)
+    mppi = None
+    if args.cost in COSTS:
+        mppi = MPPI(track, cost=args.cost, ref=ref, M=args.M, K=args.K, Delta_t=1.0 / args.rate,
+                    lambda_=args.lambda_, sigma=args.sigma, tau=args.tau, a_max=args.amax, v_max=args.vmax,
+                    Q_p=args.Q_p, Q_v=args.Q_v, q_c=args.q_c, mu=args.mu, seed=args.seed)
+    move = None
+    if args.move_gate:
+        move = (args.move_gate - 1, np.array(args.move_offset, float), args.move_at)
+    race = Race(track, ref=ref, finish_radius=args.finish_radius, timeout=args.timeout,
+                skip_on_miss=args.cost in ('tracking', 'contour', 'watch'), move=move)
+    return track, ref, mppi, race
+
+
+def run_info(args, gates=None):
+    """Options of the race, saved in its summary (with the same keys as the races in resultados/)."""
+    return dict(gates=[list(map(float, g)) for g in gates] if gates is not None else None,
+                cost=args.cost, samples=args.M, horizon=args.K, rate=args.rate,
+                lam=args.lambda_, sigma=args.sigma, tau=args.tau, amax=args.amax, vmax=args.vmax, seed=args.seed,
+                gates_file=os.path.basename(args.gates), move_gate=args.move_gate,
+                move_offset=list(args.move_offset) if args.move_gate else None,
+                move_at=args.move_at if args.move_gate else None, tag=args.tag,
+                ref_vmax=args.ref_vmax, ref_amax=args.ref_amax)
+
+
+def write_outputs(prefix, summary, log):
+    """<prefix>.json with the summary and <prefix>.csv with the log."""
+    if not prefix:
+        return
+    d = os.path.dirname(prefix)
+    if d:
+        os.makedirs(d, exist_ok=True)
+    with open(prefix + '.json', 'w') as f:
+        json.dump(summary, f, indent=1)
+    with open(prefix + '.csv', 'w', newline='') as f:
+        w = csv.writer(f)
+        w.writerow(Race.LOG_HEADER)
+        w.writerows(log)

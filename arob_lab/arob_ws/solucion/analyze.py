@@ -11,7 +11,9 @@ import csv, glob, json, os, re, sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from mppi_core import GATES, Reference, Track   # noqa: E402
+from mppi_core.gates import GATES           # noqa: E402
+from mppi_core.reference import Reference   # noqa: E402
+from mppi_core.track import Track           # noqa: E402
 
 NAMES = {'progress': 'Progreso de puerta', 'tracking': 'Seguimiento', 'contour': 'Contorno', 'watch': 'Práctica 3'}
 # categorical slots in fixed order: the colour follows the method in every figure
@@ -145,7 +147,7 @@ def config_label(js):
     if exp == 'E7':
         if cost == 'tracking':
             return f"Seguimiento, a_ref = {js['ref_amax']} m/s²"
-        return f"Contorno, w_prog = {cfg.split('wprog')[1]}"
+        return f"Contorno, μ = {cfg.split('wprog')[1]}"
     return cfg
 
 
@@ -261,31 +263,31 @@ def draw_gates(ax, gates, moved=None):
     """Gates seen from above: the 1.5 m opening as a thick bar, numbered at its upper end. Gates
     that share x-y (one above the other) get one label. With moved=(i, offset): gate i in grey
     where it was and in black where it is now, each labelled at the end away from the other."""
-    tr = Track(gates)
+    track = Track(gates)
     labels = {}
 
-    def ends(c, ly):
-        return c - tr.half * ly, c + tr.half * ly
+    def ends(p_gate, lateral):
+        return p_gate - track.half * lateral, p_gate + track.half * lateral
 
     def upper(a, b):
         return max((a, b), key=lambda q: (round(q[1], 3), q[0]))
 
-    new_c = None if moved is None else tr.c[moved[0]] + np.array(moved[1])
-    for i, (c, ly) in enumerate(zip(tr.c, tr.ly)):
-        a, b = ends(c, ly)
+    p_new = None if moved is None else track.p_gate[moved[0]] + np.array(moved[1])
+    for i, (p_gate, lateral) in enumerate(zip(track.p_gate, track.lateral)):
+        a, b = ends(p_gate, lateral)
         is_old = moved is not None and i == moved[0]
         ax.plot([a[0], b[0]], [a[1], b[1]], color=AXIS if is_old else INK, lw=3.2, solid_capstyle='butt', zorder=4)
         if is_old:
-            far = max((a, b), key=lambda q: np.linalg.norm(q[:2] - new_c[:2]))
+            far = max((a, b), key=lambda q: np.linalg.norm(q[:2] - p_new[:2]))
             labels[('old',)] = [far, [f'{i + 1} (antes)'], (5, -10)]
             continue
-        key = (round(float(c[0]), 1), round(float(c[1]), 1))
+        key = (round(float(p_gate[0]), 1), round(float(p_gate[1]), 1))
         labels.setdefault(key, [upper(a, b), [], (5, 3)])[1].append(str(i + 1))
     if moved is not None:
         i = moved[0]
-        a, b = ends(new_c, tr.ly[i])
+        a, b = ends(p_new, track.lateral[i])
         ax.plot([a[0], b[0]], [a[1], b[1]], color=INK, lw=3.2, solid_capstyle='butt', zorder=4)
-        far = max((a, b), key=lambda q: np.linalg.norm(q[:2] - tr.c[i][:2]))
+        far = max((a, b), key=lambda q: np.linalg.norm(q[:2] - track.p_gate[i][:2]))
         labels[('new',)] = [far, [f'{i + 1} (nueva)'], (5, 3)]
     for b, names, off in labels.values():
         ax.annotate(', '.join(names), b[:2], xytext=off, textcoords='offset points', color=INK, fontsize=8, zorder=5)
@@ -300,8 +302,8 @@ def describe_offset(off):
 
 
 def top_view(ax, runs, gates, title, moved=None, ref_params=(3.0, 1.5)):
-    ref = Reference(Track(gates), v_ref=ref_params[0], a_ref=ref_params[1])
-    ax.plot(ref.path[:, 0], ref.path[:, 1], color=INK2, lw=1.2, ls=(0, (6, 4)), label='Referencia (mínimo snap)', zorder=2)
+    ref = Reference(Track(gates), v_max=ref_params[0], a_max=ref_params[1])
+    ax.plot(ref.P_arc[:, 0], ref.P_arc[:, 1], color=INK2, lw=1.2, ls=(0, (6, 4)), label='Referencia (mínimo snap)', zorder=2)
     for js in runs:
         d = log_of(js)
         if d is None:
@@ -517,7 +519,7 @@ def fig_e7(plt, runs, folder):
         return []
     base = [r for r in runs if r['exp'] == 'E1' and r['gates_file'] == 'gates.txt' and r['cost'] in ('tracking', 'contour')]
     fig, ax = plt.subplots(figsize=(6.0, 3.6))
-    for cost, key, fmt in (('tracking', 'ref_amax', 'a_ref {:g}'), ('contour', 'w_prog', 'w_prog {:g}')):
+    for cost, key, fmt in (('tracking', 'ref_amax', 'a_ref {:g}'), ('contour', 'mu', 'μ {:g}')):
         group = {}
         for r in e7 + base:
             if r['cost'] != cost:

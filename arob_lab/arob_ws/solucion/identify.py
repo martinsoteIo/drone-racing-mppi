@@ -13,7 +13,7 @@ import argparse, csv, os, sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from mppi_core import step_model  # noqa: E402
+from mppi_core.model import step_model  # noqa: E402
 
 TAUS = np.round(np.arange(0.3, 1.61, 0.1), 2)
 AMAXS = (1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 4.0)

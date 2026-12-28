@@ -10,16 +10,9 @@ Same options as drone_race_mppi.py, plus the plant parameters. It writes the sam
 import argparse, os, sys, time
 from collections import deque
 import numpy as np
-from mppi_core import GATES, START, add_args, build, read_gates, run_info, step_model, write_outputs
-
-
-def load_gates(path):
-    if os.path.exists(path):
-        return read_gates(path)
-    name = os.path.basename(path)
-    if name in GATES:
-        return GATES[name]
-    sys.exit(f'gates file not found: {path}')
+from mppi_core.gates import START, load_gates
+from mppi_core.model import step_model
+from mppi_core.options import add_args, build, run_info, write_outputs
 
 
 def main(argv=None):
@@ -33,7 +26,10 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if args.cost == 'watch':
         sys.exit('watch mode needs ROS (it times another controller)')
-    gates = load_gates(args.gates)
+    try:
+        gates = load_gates(args.gates)
+    except FileNotFoundError as e:
+        sys.exit(str(e))
     track, ref, mppi, race = build(args, gates)
 
     hs = 0.01                                            # plant step: 100 Hz
@@ -59,7 +55,7 @@ def main(argv=None):
                                       noise=args.plant_noise), ref_duration=round(ref.duration, 3))
     write_outputs(args.out, summary, race.log)
     if not args.quiet:
-        print(f"{args.cost:8s} {os.path.basename(args.gates):11s} M={args.samples:<5d} "
+        print(f"{args.cost:8s} {os.path.basename(args.gates):11s} M={args.M:<5d} "
               f"{'OK ' if summary['ok'] else 'FAIL'} lap {summary['lap_time_exit']} s "
               f"(race {summary['lap_time']} s), gates {summary['gates_ok']}/{summary['n_gates']}, "
               f"misses {summary['misses']}, gate err {summary['gate_err_mean']}/{summary['gate_err_max']} m, "

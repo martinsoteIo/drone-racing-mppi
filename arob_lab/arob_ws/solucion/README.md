@@ -15,7 +15,7 @@ The node reads the drone pose and velocity and sends velocity commands to Aerost
 | File | Purpose |
 |---|---|
 | `drone_race_mppi.py` | ROS 2 node: one race with the chosen cost. `--cost watch` controls nothing and only times another controller. |
-| `mppi_core.py` | MPPI, the three costs, the minimum-snap reference and the race logic (gates, times, metrics). No ROS. |
+| `mppi_core/` | The controller and the race logic, without ROS: one file per class (see below). |
 | `sim_offline.py` | The same race without ROS or Gazebo, for quick checks. |
 | `run_experiments.py` | Flies every experiment back to back and saves one `.json`, `.csv` and `.log` per race. |
 | `analyze.py` | Turns the results into tables (`results/resumen.md`) and figures. |
@@ -23,6 +23,21 @@ The node reads the drone pose and velocity and sends velocity commands to Aerost
 | `identify.py` | Fits the drone model to the `.csv` of a race. |
 | `entorno.sh` | Starts and stops the simulation from a terminal. |
 | `practica3/drone_race.py` | The lab 3 node timed in E2: minimum snap with optimised segment times and a velocity controller with feed-forward. The node in `src/arob_lab_drones` is another version, which plans the same gates at a constant 0.9 m/s. |
+
+Inside `mppi_core/`:
+
+| File | Contents |
+|---|---|
+| `gates.py` | The gates: coordinates of the two circuits, take-off point and reading of gates files. |
+| `track.py` | Class `Track`: geometry of the gates and crossing test. |
+| `model.py` | Model of the drone used in the rollouts. |
+| `min_snap.py` | Minimum-snap polynomials. |
+| `reference.py` | Class `Reference`: minimum-snap reference of the tracking and contouring costs. |
+| `mppi.py` | Class `MPPI`: sampling and the three costs. |
+| `race.py` | Class `Race`: gate counter, times and metrics. |
+| `options.py` | Command-line options shared by the node and the simulator, and the files of each race. |
+
+Variables and options have the names of the paper (M, K, λ, Σ, U*, J, w, p_gate, Q, q_c, μ, θ); the list of symbols is at the top of `mppi.py`.
 
 ## Run it
 
