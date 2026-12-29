@@ -7,6 +7,9 @@ lambda = 0.01). Every circuit is flown for three laps with several seeds, all wi
   python3 replicate_paper.py                            the three circuits, 10 seeds (some minutes)
   python3 replicate_paper.py --tracks circle --seeds 1  one flight of the circle
   python3 replicate_paper.py --plots                    only the table and the figures, from the saved flights
+
+It writes in results/replica/, so our results, in resultados/replica/, stay as they are. replica_rviz.py shows the flights
+in RViz.
 """
 import argparse
 import csv
@@ -31,7 +34,7 @@ def fly(job):
     track, seed, options = job
     r, X = simulate(track, seed=seed, **options)
     t, speed, thrust = 0.03 * np.arange(len(X)), np.linalg.norm(X[:, 3:6], axis=1), X[:, 13:].sum(axis=1)
-    return r, np.column_stack([t, X[:, :3], speed, thrust])
+    return r, np.column_stack([t, X[:, :3], speed, thrust, X[:, 6:10]])
 
 
 def table2(flights):
@@ -62,7 +65,7 @@ def main():
     ap.add_argument('--M', type=int, default=8192)
     ap.add_argument('--sigma', type=float, default=4.0, help='std of the noise on dT/dt, N/s (not given in the paper)')
     ap.add_argument('--opening', type=float, default=0.5, help='how close to the centre of the gate a rollout has to cross it, m')
-    ap.add_argument('--out', default=os.path.join(HERE, 'resultados', 'replica'))
+    ap.add_argument('--out', default=os.path.join(HERE, 'results', 'replica'), help='folder of the results')
     ap.add_argument('--plots', action='store_true', help='do not fly, use the saved flights')
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
@@ -82,7 +85,7 @@ def main():
                       f"gates {r['gates']}/{r['n_gates']}, waypoint distance {r['waypoint']} m, top speed {r['speed_max']} m/s", flush=True)
                 with open(os.path.join(args.out, f"{r['track']}_s{r['seed']}.csv"), 'w', newline='') as f:
                     w = csv.writer(f)
-                    w.writerow(['t', 'x', 'y', 'z', 'speed', 'thrust'])
+                    w.writerow(['t', 'x', 'y', 'z', 'speed', 'thrust', 'qw', 'qx', 'qy', 'qz'])
                     w.writerows([[f'{v:.3f}' for v in row] for row in F])
         with open(summary, 'w') as f:
             json.dump([r for r, _ in flights], f, indent=1)

@@ -21,6 +21,8 @@ Practical work for Autonomous Robots (University of Zaragoza, 2026–27). It imp
 
 ![Our Fig. 3](resultados/replica/fig3.png)
 
+`replica_rviz.py` plays these flights in RViz at real speed, with the gates, the reference and the drone.
+
 The reference time is that of the minimum-time trajectory (dashed line), CPC in the paper and `replica/time_optimal.py` here. With the same seeds the numbers still change a little from one computer to another: a rounding difference is enough for the MPPI to choose another path.
 
 The paper leaves out some data, and this is what we used:
@@ -92,7 +94,7 @@ When gate 2 moves 1 m during the race (E6), gate progress still crosses it in 2 
 
 Every lap was complete, 5 or 6 of each. The lab 3 node needs ROS, so it is not in the table: its times are those of Gazebo, above.
 
-The tables of every experiment are in [`resultados/resumen.md`](resultados/resumen.md) (in Spanish), next to the figures and the files of each race. New runs are saved in `results/`, so they do not mix with these. In E6, `contour_s1` and `tracking_s2` overran the control cycle and were flown again; the files of the repeated races are still to be added.
+The tables of every experiment are in [`resultados/resumen.md`](resultados/resumen.md) (in Spanish), next to the figures and the files of each race. New runs, also those of `replicate_paper.py`, are saved in `results/`, so they do not mix with these. In E6, `contour_s1` and `tracking_s2` overran the control cycle and were flown again; the files of the repeated races are still to be added.
 
 ## Files
 
@@ -129,12 +131,14 @@ The tables of every experiment are in [`resultados/resumen.md`](resultados/resum
 | `circuits.py` | The circuits of Fig. 3. |
 | `time_optimal.py` | The minimum-time reference. Its results are saved in `reference/`; to compute them again it needs `casadi`. |
 | `simulate.py`, `plots.py` | One flight and its metrics, and the figures. |
+| `replica.rviz` | View of RViz for `replica_rviz.py`. |
 
 **Scripts and results**
 
 | File | Purpose |
 |---|---|
 | `replicate_paper.py` | Fig. 3 and Table II with our simulations. |
+| `replica_rviz.py` | Shows those flights in RViz. It needs ROS 2, but not Gazebo. |
 | `lab_drone.py` | The drone of the lab, rebuilt from the files that Gazebo uses: Eq. (2), its motors and its velocity controller. |
 | `check_model.py` | Compares the models of the drone, and the offline simulator, with the races of Gazebo. |
 | `drone_race_mppi.py` | ROS 2 node: one race with the chosen cost. `--cost watch` controls nothing and only times another controller. |
@@ -153,16 +157,22 @@ Variables and options have the names of the paper (M, K, λ, Σ, U*, J, w, p_gat
 **Without Gazebo**, on any computer with Python 3, `numpy` and `matplotlib`:
 
 ```bash
-python3 replicate_paper.py --tracks circle --seeds 1        # one flight of the paper's circle; without options, everything
+python3 replicate_paper.py --tracks circle --seeds 1        # one flight of the paper's circle; without options, all of them
 python3 check_model.py                                      # the models against the races of Gazebo (some minutes)
 python3 sim_offline.py --gates gates.txt                    # one race of the lab
 ```
 
-**In Gazebo.** Keep this folder inside `arob_lab/arob_ws`, which the `arob_lab` container mounts at `/root/arob_ws`. Everything runs in the container and nothing has to be compiled. On Windows, clone the repository with `git clone -c core.autocrlf=input <url>`, so that `entorno.sh` keeps its Linux line endings.
+**In RViz**, the flights of the replica. It needs ROS 2, so run it in the container (see below), but the simulation does not have to be running:
+
+```bash
+python3 replica_rviz.py circle                              # or figure8, or split_s
+python3 replica_rviz.py split_s --speed 0.3                 # slow motion
+```
+
+**In Gazebo.** Keep this folder inside `arob_lab/arob_ws`, which the `arob_lab` container mounts at `/root/arob_ws`; [`arob_lab/README.md`](../../README.md) explains how to start the container. Everything runs in it and nothing has to be compiled. On Windows, clone the repository with `git clone -c core.autocrlf=input <url>`, so that `entorno.sh` keeps its Linux line endings.
 
 ```bash
 source /opt/ros/humble/setup.bash
-source /root/arob_ws/install/setup.bash
 cd /root/arob_ws/solucion
 
 # simulation (add --rviz to open RViz), then one race
