@@ -11,6 +11,8 @@ Three costs inside the same MPPI, as in Zhao, Guan and Li (ICRA 2026):
                     same gate and finish checks
   --only-start      take off if needed, go to (0, 0, 1) in position mode and exit (used before E2)
 
+The drone of the rollouts is that of mppi_core/model.py; --model fitted uses the first one, fitted to the logs.
+
 The drone takes off if it is on the ground, goes to the take-off point (0, 0, 1) in position mode,
 switches to speed control in the earth frame and, at --rate Hz, publishes the first velocity of the
 MPPI sequence (u_0) on /drone0/motion_reference/twist. At the end it hovers at (0, 0, 1) in position mode,
@@ -31,6 +33,7 @@ from std_msgs.msg import ColorRGBA
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mppi_core.gates import START, read_gates                                      # noqa: E402
+from mppi_core.model import acceleration, rotation                                 # noqa: E402
 from mppi_core.options import add_args, build, run_info, write_outputs             # noqa: E402
 
 try:                                    # present in the lab image
@@ -59,6 +62,7 @@ class DroneRaceMPPI(Node):
         self.pub_gates = self.create_publisher(MarkerArray, 'gate_markers', latched)
         self.pub_traj = self.create_publisher(MarkerArray, 'trajectory_markers', latched)
         self.p = self.v = self.prev_p = None
+        self.q = np.array([1.0, 0.0, 0.0, 0.0])     # attitude, (q_w, q_x, q_y, q_z)
         self.t0 = None
         self.racing = self.finished = False
         self.compute_ms = []
@@ -80,9 +84,12 @@ class DroneRaceMPPI(Node):
             self.race.step(self.now() - self.t0, self.prev_p, p)
             self.report_events()
         self.prev_p, self.p = p, p
+        q = msg.pose.orientation
+        self.q = np.array([q.w, q.x, q.y, q.z])
 
     def on_twist(self, msg):
-        self.v = np.array([msg.twist.linear.x, msg.twist.linear.y, msg.twist.linear.z])
+        """Aerostack2 gives the velocity in the axes of the drone (base_link): it is turned to those of the earth."""
+        self.v = rotation(self.q) @ np.array([msg.twist.linear.x, msg.twist.linear.y, msg.twist.linear.z])
 
     def report_events(self):
         for kind, gate, t, err in self.race.events[self.n_events:]:
@@ -248,7 +255,7 @@ class DroneRaceMPPI(Node):
             self.stop()
             return
         tic = time.perf_counter()
-        u_0 = self.mppi.control(self.p, v, self.race.gate, t)
+        u_0 = self.mppi.control(self.p, v, self.race.gate, t, acceleration(self.q))
         ms = 1e3 * (time.perf_counter() - tic)
         self.compute_ms.append(ms)
         msg = TwistStamped()

@@ -13,10 +13,10 @@ class MPPIContour(MPPI):
         self.ref, self.q_c, self.mu, self.window = ref, q_c, mu, window
         self.i_theta = 0                 # progress theta of the drone, as an index of P_arc
 
-    def control(self, p_0, v_0, i_gate, t=0.0):
-        """Same iteration, but the rollouts start from the progress of the drone along the path."""
+    def i_start(self, p_0, i_gate):
+        """The rollouts start from the progress of the drone along the path."""
         self.i_theta = max(self.i_theta, self.ref.project(p_0, self.i_theta)[0])
-        return super().control(p_0, v_0, self.i_theta, t)
+        return self.i_theta
 
     def J_contour(self, p_k, p_k1, v_k1, t_k1, i_theta):
         """Contouring, Eq. 9: squared distance e_c to the path, minus mu for each metre of progress. The

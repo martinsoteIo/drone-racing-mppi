@@ -28,6 +28,7 @@ TITLES = {
     'E6': 'E6 · Puerta 2 desplazada 1 m durante el vuelo, sin replanificar (gates.txt)',
     'E7': 'E7 · Agresividad de los métodos con referencia (gates.txt)',
     'E8': 'E8 · Los tres costes sumados en un MPPI (M = 512)',
+    'E9': 'E9 · El modelo del dron en el MPPI (progreso de puerta)',
 }
 
 
@@ -162,7 +163,7 @@ def config_label(js):
     if exp == 'E4':
         if cfg == 'default':
             src = 'E3 con M = 1024' if js.get('src_exp') == 'E3' else 'E1'
-            return f'λ = 0.5, σ = 1.2, K = 30 (por defecto: las carreras de {src})'
+            return f"λ = {js['lam']}, σ = {js['sigma']}, K = {js['horizon']} (por defecto: las carreras de {src})"
         m = re.match(r'(lam|sigma|K)(.*)', cfg)
         sym = {'lam': 'λ', 'sigma': 'σ', 'K': 'K'}[m.group(1)]
         return f'{sym} = {m.group(2)}'
@@ -174,6 +175,9 @@ def config_label(js):
         return f"Contorno, μ = {cfg.split('wprog')[1]}"
     if exp == 'E8':
         return f"{NAMES[cost]} · {lists}" + (f", puerta {js['move_gate']} desplazada" if js.get('move_gate') else '')
+    if exp == 'E9':
+        return ('Ecuación 2 con su controlador (las carreras de E1)' if cfg.startswith('controller') else
+                'El primero, ajustado a los registros') + f' · {lists}'
     return cfg
 
 
@@ -183,8 +187,8 @@ def sort_key(row):
     num = re.findall(r'[0-9.]+', cfg.split('_')[0] if exp != 'E7' else cfg)
     val = float(num[-1].rstrip('.')) if num else 0.0
     cost = next((i for i, c in enumerate(NAMES) if cfg.startswith(c)), 9)
-    if exp in ('E1', 'E8'):
-        return (row['label'].split('·')[-1], cost)
+    if exp in ('E1', 'E8', 'E9'):
+        return (row['label'].split('·')[-1], cost, cfg)
     if exp == 'E4':
         group = next((i for i, p in enumerate(('default', 'lam', 'sigma', 'K')) if cfg.startswith(p)), 9)
         return (group, val)
@@ -212,8 +216,8 @@ def table(runs):
 
 
 def default_runs(runs):
-    """Runs with the default MPPI (progress, gates.txt, M=1024, lambda 0.5, sigma 1.2, K=30): those of
-    E3 with M=1024, or else those of E1."""
+    """Runs with the default MPPI (progress, gates.txt, M=1024, lambda 0.5, sigma 1.2, and K=20, or 30 in the races of
+    December): those of E3 with M=1024, or else those of E1."""
     e3 = [r for r in runs if r['exp'] == 'E3' and r.get('samples') == 1024]
     if e3:
         return e3
@@ -221,9 +225,14 @@ def default_runs(runs):
 
 
 def write_tables(runs, folder, excluded=()):
-    base = [dict(js, exp='E4', config='default', run='default_' + js['run'], src_exp=js['exp'])
-            for js in default_runs(runs)]
-    rows = table(runs + (base if any(js['exp'] == 'E4' for js in runs) else []))
+    # races of other experiments that are repeated in the tables of E4 and E9, to compare with them
+    base = []
+    if any(js['exp'] == 'E4' for js in runs):
+        base += [dict(js, exp='E4', config='default', src_exp=js['exp']) for js in default_runs(runs)]
+    if any(js['exp'] == 'E9' for js in runs):
+        base += [dict(js, exp='E9', config='controller_' + js['gates_file'][:-4]) for js in runs
+                 if js['exp'] == 'E1' and js['cost'] == 'progress']
+    rows = table(runs + base)
     order = {e: i for i, e in enumerate(TITLES)}
     rows.sort(key=lambda r: (order.get(r['exp'], 99), sort_key(r)))
     lines = ['# Resultados de los experimentos', '',
@@ -497,7 +506,7 @@ def fig_e4(plt, runs, folder):
     base = default_runs(runs)
     fig, axes = plt.subplots(1, 3, figsize=(10.0, 3.0), sharey=True)
     for ax, (key, sym, default) in zip(axes, (('lam', 'λ (temperatura)', 0.5), ('sigma', 'σ (m/s)', 1.2),
-                                              ('horizon', 'K (pasos de 0,05 s)', 30))):
+                                              ('horizon', 'K (pasos de 0,05 s)', base[0]['horizon'] if base else 20))):
         group = {}
         for r in e4:
             if r['config'].startswith({'lam': 'lam', 'sigma': 'sigma', 'horizon': 'K'}[key]):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fits the rollout model of the MPPI to the log of one MPPI race in Gazebo: a point mass whose
+"""Fits the first model of the drone (comparacion/fitted_model.py) to the log of one MPPI race in Gazebo: a point mass whose
 velocity follows the command with a first-order lag (time constant tau), an acceleration limit a_max
 and a delay. It compares the commanded velocity (ux, uy, uz) with the velocity measured by
 Aerostack2 (vx, vy, vz): every 1 s window is predicted from its measured start, and the grid point
@@ -7,13 +7,13 @@ with the smallest error wins. Use the .csv of an MPPI race (not of E2: the watch
 
   python3 identify.py results/E1/progress_gates_s1.csv [more .csv ...]
 
-Then race with the fitted values: --tau <tau> --amax <a_max>.
+Then race with the fitted values: --model fitted --tau <tau> --amax <a_max>.
 """
 import argparse, csv, os, sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from mppi_core.model import step_model  # noqa: E402
+from comparacion.fitted_model import step_model  # noqa: E402
 
 TAUS = np.round(np.arange(0.3, 1.61, 0.1), 2)
 AMAXS = (1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 4.0)
@@ -77,7 +77,7 @@ def main():
     print(f'  (modelo por defecto, tau = 1.0 s y a_max = 1.5 m/s² sin retraso: {err_of(1.0, 1.5):.3f} m/s;'
           f' primera suposición, tau = 0.3 s y a_max = 4: {err_of(0.3, 4.0):.3f} m/s)')
     e, tau, amax, delay = results[0]
-    print(f'Para correr con el mejor: --tau {tau:.1f} --amax {amax:g}')
+    print(f'Para correr con el mejor: --model fitted --tau {tau:.1f} --amax {amax:g}')
 
 
 if __name__ == '__main__':
