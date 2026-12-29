@@ -1,10 +1,9 @@
 #!/bin/bash
-# Simulación de la carrera de drones (la de la práctica 3) en segundo plano, sin VS Code.
-# Son los mismos comandos que la tarea «Ej5 ▸ Lanzar entorno de la carrera».
+# Simulación de la carrera de drones (la de la práctica 3) en segundo plano.
 #
 #   ./entorno.sh start          Gazebo + plataforma + estimador + controlador + behaviors
 #   ./entorno.sh start --rviz   lo mismo y RViz
-#   ./entorno.sh stop           para todo (como la tarea «■ Parar todo»)
+#   ./entorno.sh stop           para todo
 #   ./entorno.sh restart
 #
 # Los logs quedan en /tmp/arob_env/.
@@ -20,7 +19,7 @@ launch() {   # launch <name> <command...>
   nohup "$@" > "$LOG/$name.log" 2>&1 &
 }
 
-running() {   # a simulation already launched (e.g. from an earlier terminal or VS Code task)
+running() {   # a simulation already launched, e.g. from another terminal
   pgrep -f '[a]s2_motion_controller|[a]s2_platform_gazebo|[g]z sim|[i]gn gazebo' > /dev/null
 }
 
