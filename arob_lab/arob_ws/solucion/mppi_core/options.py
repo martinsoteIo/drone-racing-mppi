@@ -6,6 +6,7 @@ import os
 import numpy as np
 
 from .gates import DATA_DIR
+from .model import Model
 from .mppi import MPPI
 from .race import Race
 from .track import Track
@@ -22,7 +23,7 @@ def add_args(ap):
                     help='progress (reference-free), tracking, contour; 3j = the three added up; '
                          'watch = only time another controller')
     ap.add_argument('--M', '--samples', dest='M', type=int, default=1024, help='number of samples')
-    ap.add_argument('--K', '--horizon', dest='K', type=int, default=30, help='horizon (steps of 1/rate s)')
+    ap.add_argument('--K', '--horizon', dest='K', type=int, default=20, help='horizon (steps of 1/rate s)')
     ap.add_argument('--rate', type=float, default=20.0, help='control rate (Hz); Delta_t = 1/rate')
     ap.add_argument('--lambda', '--lam', dest='lambda_', type=float, default=0.5, help='temperature')
     ap.add_argument('--sigma', type=float, default=1.2,
@@ -33,8 +34,12 @@ def add_args(ap):
     ap.add_argument('--mu', '--w-prog', dest='mu', type=float, default=64.0, help='contour: reward for progress (per metre)')
     ap.add_argument('--alpha', type=float, nargs=3, default=(1.0, 0.0001, 0.003),
                     metavar=('GATE', 'TRACK', 'CONTOUR'), help='3j: weights of J_gate, J_track and J_contour')
-    ap.add_argument('--tau', type=float, default=1.0, help='model: velocity time constant (s), identified')
-    ap.add_argument('--amax', type=float, default=1.5, help='model: acceleration limit (m/s^2), identified')
+    ap.add_argument('--model', default='controller', choices=('controller', 'fitted'),
+                    help='drone in the rollouts: controller = Eq. 2 with the velocity controller of the drone; '
+                         'fitted = the first one, fitted to the logs')
+    ap.add_argument('--delay', type=float, default=0.1, help='controller model: time until a command acts (s)')
+    ap.add_argument('--tau', type=float, default=1.0, help='fitted model: velocity time constant (s)')
+    ap.add_argument('--amax', type=float, default=1.5, help='fitted model: acceleration limit (m/s^2)')
     ap.add_argument('--vmax', type=float, default=3.0, help='speed limit of the commands (m/s)')
     ap.add_argument('--margin', type=float, default=0.2, help='safety margin inside the 1.5 m opening (m)')
     ap.add_argument('--ref-vmax', type=float, default=3.0, help='reference: speed limit (m/s)')
@@ -54,8 +59,13 @@ def build(args, gates):
     """Track, reference, controller and race logic from the options. Gate progress, the method, only gets
     the gates (its reference is None): the folder comparacion/ is not even imported."""
     track = Track(gates, margin=args.margin)
+    if args.model == 'fitted':
+        from comparacion.fitted_model import FittedModel
+        model = FittedModel(args.tau, args.amax)
+    else:
+        model = Model(args.delay)
     options = dict(M=args.M, K=args.K, Delta_t=1.0 / args.rate, lambda_=args.lambda_, sigma=args.sigma,
-                   tau=args.tau, a_max=args.amax, v_max=args.vmax, seed=args.seed)
+                   model=model, v_max=args.vmax, seed=args.seed)
     ref = mppi = None
     if args.cost == 'progress':
         mppi = MPPI(track, **options)
@@ -84,11 +94,13 @@ def run_info(args, gates=None):
     """Options of the race, saved in its summary (with the same keys as the races in resultados/)."""
     return dict(gates=[list(map(float, g)) for g in gates] if gates is not None else None,
                 cost=args.cost, samples=args.M, horizon=args.K, rate=args.rate,
-                lam=args.lambda_, sigma=args.sigma, tau=args.tau, amax=args.amax, vmax=args.vmax, seed=args.seed,
+                lam=args.lambda_, sigma=args.sigma, vmax=args.vmax, seed=args.seed, model=args.model,
+                **(dict(tau=args.tau, amax=args.amax) if args.model == 'fitted' else dict(delay=args.delay)),
                 gates_file=os.path.basename(args.gates), move_gate=args.move_gate,
                 move_offset=list(args.move_offset) if args.move_gate else None,
                 move_at=args.move_at if args.move_gate else None, tag=args.tag,
                 ref_vmax=args.ref_vmax, ref_amax=args.ref_amax,
+                mu=args.mu if args.cost in ('contour', '3j') else None, margin=args.margin,
                 alpha=list(args.alpha) if args.cost == '3j' else None)
 
 

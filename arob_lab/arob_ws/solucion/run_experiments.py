@@ -40,7 +40,7 @@ def experiments(n_seeds, p3_mode='velocity'):
                [dict(name=f'sigma{v}_s{s}', cost='progress', gates='gates.txt', sigma=v, seed=s)
                 for v in (0.6, 0.9, 1.6, 2.4) for s in S2] +
                [dict(name=f'K{v}_s{s}', cost='progress', gates='gates.txt', K=v, seed=s)
-                for v in (10, 20, 40, 60) for s in S2])
+                for v in (10, 30, 40, 60) for s in S2])
     E['E6'] = ('Puerta 2 desplazada 1 m en y en t = 1 s, sin replanificar (gates.txt)',
                [dict(name=f'{c}_s{s}', cost=c, gates='gates.txt', seed=s, move_gate=2,
                      move_offset=(0.0, 1.0, 0.0), move_at=1.0) for c in COSTS for s in S2])
@@ -53,10 +53,12 @@ def experiments(n_seeds, p3_mode='velocity'):
                [dict(name=f'3j_{g[:-4]}_s{s}', cost='3j', gates=g, M=512, seed=s) for g in LISTS for s in S] +
                [dict(name=f'3j_moved_s{s}', cost='3j', gates='gates.txt', M=512, seed=s, move_gate=2,
                      move_offset=(0.0, 1.0, 0.0), move_at=1.0) for s in S2])
+    E['E9'] = ('El modelo del dron en el MPPI: el primero, ajustado a los registros (el de la ecuación 2 es el de E1)',
+               [dict(name=f'fitted_{g[:-4]}_s{s}', cost='progress', gates=g, model='fitted', seed=s) for g in LISTS for s in S])
     return E
 
 
-OPT = dict(M='--M', K='--K', lambda_='--lambda', sigma='--sigma', mu='--mu', ref_amax='--ref-amax',
+OPT = dict(M='--M', K='--K', lambda_='--lambda', sigma='--sigma', mu='--mu', ref_amax='--ref-amax', model='--model',
            move_gate='--move-gate', move_at='--move-at')
 
 
@@ -168,7 +170,7 @@ def run_p3(args, run, prefix, tag, log):
 
 def main():
     ap = argparse.ArgumentParser(description='Experiments of the MPPI drone race')
-    ap.add_argument('--exp', nargs='+', default=None, help='E1 E2 E3 E4 E6 E7 (default: all)')
+    ap.add_argument('--exp', nargs='+', default=None, help='E1 E2 E3 E4 E6 E7 E8 E9 (default: all)')
     ap.add_argument('--seeds', type=int, default=3, help='repetitions of every configuration (E2, E4, E6, E7 use 2)')
     ap.add_argument('--offline', action='store_true', help='offline simulator instead of Gazebo (E2 is skipped)')
     ap.add_argument('--results', default=None, help='output folder (default results/ or results_offline/)')

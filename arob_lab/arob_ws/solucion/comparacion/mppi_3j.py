@@ -11,10 +11,10 @@ class MPPI3J(MPPI):
     """J = alpha_gate J_gate + alpha_track J_track + alpha_contour J_contour. The weights alpha are ours; with
     0, that cost does not count.
 
-    The default ones come from a sweep with sim_offline.py. J_track and J_contour need small weights because
+    The default ones come from sweeps with sim_offline.py. J_track and J_contour need small weights because
     they add up in every step of the horizon, while the steps of J_gate cancel out and only the distance to
-    the gate at the end counts. From alpha_track = 0.001 the drone slows down towards the pace of the
-    reference, and from alpha_contour = 0.005 it sticks to the path and can miss a gate that moves."""
+    the gate at the end counts. With alpha_track = 0.01 the drone already flies at the pace of the reference,
+    and with alpha_contour = 0.1 it loses 4 s. With large weights it can miss a gate that moves."""
     J_track = MPPITracking.J_track              # the same functions as in tracking.py and contour.py
     J_contour = MPPIContour.J_contour
 
@@ -27,12 +27,12 @@ class MPPI3J(MPPI):
         self.q_c, self.mu, self.window = q_c, mu, window        # used by J_contour
         self.i_theta = 0                                        # progress of the drone, as an index of P_arc
 
-    def control(self, p_0, v_0, i_gate, t=0.0):
-        """Same iteration, but each rollout has two counters: the gate it is heading for, for J_gate, and
-        its progress along the path, for J_contour."""
+    def i_start(self, p_0, i_gate):
+        """Each rollout has two counters: the gate it is heading for, for J_gate, and its progress along the
+        path, for J_contour."""
         self.i_theta = max(self.i_theta, self.ref.project(p_0, self.i_theta)[0])
         self.i_theta_k = np.full(self.M, self.i_theta)
-        return super().control(p_0, v_0, i_gate, t)
+        return i_gate
 
     def J_sum(self, p_k, p_k1, v_k1, t_k1, i_gate):
         """The weighted sum of the three costs of one step."""

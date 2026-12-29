@@ -1,27 +1,49 @@
 #!/usr/bin/env python3
-"""Offline simulator, without ROS or Gazebo: the same MPPI and race logic as the ROS node, on a
-point-mass plant that mimics the Aerostack2 speed controller in Gazebo (identified on 11/12/2026:
-velocity time constant ~1.0 s, acceleration limit ~1.5 m/s^2, 50-100 ms of delay).
+"""Offline simulator, without ROS or Gazebo: the same MPPI and race logic as the ROS node, with one of these drones:
 
-Same options as drone_race_mppi.py, plus the plant parameters. It writes the same .json/.csv:
+  --plant gazebo   the drone of the lab with its velocity controller, rebuilt from the files that Gazebo uses (lab_drone.py)
+  --plant simple   the first simulator: a point mass fitted to the logs (comparacion/fitted_model.py)
+
+Same options as drone_race_mppi.py, plus those of the plant. It writes the same .json/.csv:
 
   python3 sim_offline.py --gates gates_2.txt --cost contour --out results_offline/test
 """
 import argparse, os, sys, time
 from collections import deque
 import numpy as np
+from lab_drone import LabDrone
 from mppi_core.gates import START, load_gates
-from mppi_core.model import step_model
+from mppi_core.model import acceleration, rotation
 from mppi_core.options import add_args, build, run_info, write_outputs
+
+PLANT_DELAY = {'gazebo': 0.1, 'simple': 0.075}       # s, from the control iteration to the drone
+
+
+class SimpleDrone:
+    """Point mass with a first-order lag, identified on 11/12/2026, and a random acceleration as disturbance."""
+    h = 0.01
+
+    def __init__(self, p, tau, a_max, noise, seed):
+        from comparacion.fitted_model import step_model
+        self.f = step_model
+        self.p, self.v, self.q = np.array([p], float), np.zeros((1, 3)), np.array([[1.0], [0], [0], [0]])
+        self.tau, self.a_max, self.noise, self.rng = tau, a_max, noise, np.random.default_rng(seed)
+
+    def step(self, u):
+        self.p, self.v = self.f(self.p, self.v, u, self.h, self.tau, self.a_max)
+        self.v = self.v + self.rng.normal(0.0, self.noise, 3) * self.h
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description='Offline drone race with MPPI (no ROS)')
     add_args(ap)
-    ap.add_argument('--plant-tau', type=float, default=1.0, help='plant velocity time constant (s)')
-    ap.add_argument('--plant-amax', type=float, default=1.5, help='plant acceleration limit (m/s^2)')
-    ap.add_argument('--plant-delay', type=float, default=0.075, help='plant command delay (s)')
-    ap.add_argument('--plant-noise', type=float, default=0.3, help='random acceleration disturbance (m/s^2)')
+    ap.add_argument('--plant', default='gazebo', choices=list(PLANT_DELAY), help='drone that flies the race')
+    ap.add_argument('--plant-delay', type=float, default=None, help='time until a command acts (s): 0.1, or 0.075 in simple')
+    ap.add_argument('--plant-tau', type=float, default=1.0, help='simple: velocity time constant (s)')
+    ap.add_argument('--plant-amax', type=float, default=1.5, help='simple: acceleration limit (m/s^2)')
+    ap.add_argument('--plant-noise', type=float, default=0.3, help='simple: random acceleration disturbance (m/s^2)')
+    ap.add_argument('--body-velocity', action='store_true',
+                    help='velocity in the axes of the drone, as the node read it in the races of 17-18 December')
     ap.add_argument('--quiet', action='store_true')
     args = ap.parse_args(argv)
     if args.cost == 'watch':
@@ -32,27 +54,33 @@ def main(argv=None):
         sys.exit(str(e))
     track, ref, mppi, race = build(args, gates)
 
-    hs = 0.01                                            # plant step: 100 Hz
-    sub = max(1, int(round(1.0 / (args.rate * hs))))     # plant steps per control step
-    p, v = np.array(START, float), np.zeros(3)
-    buf = deque([np.zeros(3)] * (int(round(args.plant_delay / hs)) + 1))
-    rng = np.random.default_rng(None if args.seed is None else args.seed + 1000)
-    u, ms, t, step = np.zeros(3), [], 0.0, 0
+    seed = None if args.seed is None else args.seed + 1000
+    if args.plant == 'gazebo':
+        drone = LabDrone(START, seed)
+    else:
+        drone = SimpleDrone(START, args.plant_tau, args.plant_amax, args.plant_noise, seed)
+    delay = PLANT_DELAY[args.plant] if args.plant_delay is None else args.plant_delay
+    on_their_way = deque([np.zeros(3)] * (int(round(delay / drone.h)) + 1))       # commands that have not acted yet
+    u, ms, t, t_next = np.zeros(3), [], 0.0, 0.0
     while not race.done:
-        if step % sub == 0:
+        p, v, q = drone.p[0], drone.v[0], drone.q[:, 0]
+        if t >= t_next - 1e-6:                                                    # control loop, at args.rate Hz
+            t_next += 1.0 / args.rate
+            if args.body_velocity:
+                v = rotation(q).T @ v
             tic = time.perf_counter()
-            u = mppi.control(p, v, race.gate, t)
+            u = mppi.control(p, v, race.gate, t, acceleration(q))
             ms.append(1e3 * (time.perf_counter() - tic))
             race.record(t, p, v, u, ms[-1])
-        buf.append(u)
-        p1, v1 = step_model(p, v, buf.popleft(), hs, args.plant_tau, args.plant_amax)
-        v1 = v1 + rng.normal(0.0, args.plant_noise, 3) * hs
-        race.step(t + hs, p, p1)
-        p, v, t, step = p1, v1, t + hs, step + 1
+        on_their_way.append(u)
+        drone.step(on_their_way.popleft()[None])
+        race.step(t + drone.h, p, drone.p[0])
+        t += drone.h
 
-    summary = race.summary(ms, period_ms=1000.0 / args.rate, **run_info(args, gates), simulator='offline',
-                           plant=dict(tau=args.plant_tau, amax=args.plant_amax, delay=args.plant_delay,
-                                      noise=args.plant_noise),
+    plant = dict(name=args.plant, delay=delay)
+    if args.plant == 'simple':
+        plant.update(tau=args.plant_tau, amax=args.plant_amax, noise=args.plant_noise)
+    summary = race.summary(ms, period_ms=1000.0 / args.rate, **run_info(args, gates), simulator='offline', plant=plant,
                            ref_duration=round(ref.duration, 3) if ref is not None else None)
     write_outputs(args.out, summary, race.log)
     if not args.quiet:

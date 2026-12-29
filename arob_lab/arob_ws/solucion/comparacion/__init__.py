@@ -7,4 +7,7 @@ from this folder.
   mppi_3j.py     class MPPI3J: gate progress, tracking and contour added up (ours, not in the paper)
   reference.py   class Reference: the reference trajectory through the gates
   min_snap.py    minimum-snap polynomials, used to compute that reference
+
+fitted_model.py is not a controller: it is the first model of the drone (--model fitted), to compare it with the one of
+mppi_core/model.py.
 """
