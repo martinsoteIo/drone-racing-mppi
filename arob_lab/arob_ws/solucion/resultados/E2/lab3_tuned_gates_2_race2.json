@@ -1,0 +1,46 @@
+{
+ "complete": true,
+ "lap_time": 14.972,
+ "gates": 5,
+ "n_gates": 5,
+ "missed": 0,
+ "error_mean": 0.271,
+ "error_max": 0.437,
+ "speed_max": 2.2,
+ "ms_median": 0.0,
+ "ms_p95": 0.0,
+ "late": 0.0,
+ "crossings": [
+  [
+   1,
+   11.2,
+   0.306
+  ],
+  [
+   2,
+   13.912,
+   0.269
+  ],
+  [
+   3,
+   16.36,
+   0.165
+  ],
+  [
+   4,
+   19.216,
+   0.18
+  ],
+  [
+   5,
+   23.152,
+   0.437
+  ]
+ ],
+ "misses": [],
+ "options": {
+  "gates": "gates_2.txt",
+  "version": "tuned",
+  "time_limit": 120.0
+ }
+}

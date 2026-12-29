@@ -1,3 +1,0 @@
-[console_scripts]
-py_hello_world = arob_ros2_lab1_py.hello_world:main
-

@@ -1,75 +1,88 @@
-"""Reference trajectory of the tracking and contour costs, tau_ref and P_arc in the paper. It is computed
-before the race. Gate progress does not use it."""
-import math
+"""class Reference: the trajectory that tracking and contour follow, tau_ref in the paper. It is computed before the race."""
+import os
+import sys
 import numpy as np
 
-from mppi_core.gates import START
-from .min_snap import min_snap, sample_poly
+from lab.gates import START
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(os.path.join(HERE, '..', '..', 'src', 'arob_lab_drones'))
+from arob_lab_drones.trajectory_generator import TrajectoryGenerator            # noqa: E402  (that of lab 3)
 
 
 class Reference:
-    """Reference trajectory x_ref(t) = [p_ref, v_ref] through the gates, and its path P_arc as a function of
-    the arc length theta. The paper uses a time-optimal trajectory; this one is minimum snap, as in
-    lab 3: take-off point -> (a point `approach` metres before each gate, its centre, a point after it)
-    -> back to the take-off point. Segment times start at distance / v_max and, with optimize=True, are
-    tuned to minimise the total time while every segment stays inside v_max and a_max (uniform time
-    scaling keeps the shape)."""
-    def __init__(self, track, v_max=2.5, a_max=1.2, approach=0.6, p_start=START, optimize=True,
-                 dt=0.01, ds=0.05):
-        W = [np.asarray(p_start, float)]
-        for p_gate, n in zip(track.p_gate, track.n):
-            W += [p_gate - approach * n, p_gate.copy(), p_gate + approach * n]
-        W.append(track.p_finish.copy())
-        self.W = np.array(W)                                    # waypoints
-        dist = np.linalg.norm(np.diff(self.W, axis=0), axis=1)
-        T = np.maximum(dist / v_max, 0.2)                       # duration of each segment
-        T[0] *= 2.0; T[-1] *= 2.0
-        self.v_max, self.a_max, self.dt = v_max, a_max, dt
-        T = self._fit(T)
-        if optimize:
-            T = self._optimise(T)
-        self.T = T
-        self.t, self.p_ref, self.v_ref, self.a_ref = sample_poly(min_snap(self.W, T), T, dt)
-        self.duration = float(self.t[-1])
-        # the same path, sampled every ds metres of arc length
-        step = np.linalg.norm(np.diff(self.p_ref, axis=0), axis=1)
-        theta_t = np.concatenate([[0.0], np.cumsum(step)])      # arc length at each time
-        self.length = float(theta_t[-1])
-        self.ds = ds
-        self.theta = np.arange(0.0, self.length + 1e-9, ds)
-        self.P_arc = np.stack([np.interp(self.theta, theta_t, self.p_ref[:, d]) for d in range(3)], axis=1)
+    """Minimum snap, as in lab 3, through a point before each gate, its centre and a point after it. The paper uses a
+    time-optimal trajectory; here the duration of each segment is adjusted to make the race as short as possible with the
+    limits v_max and a_max."""
+    dt = 0.01                                   # s, between two points of the trajectory
+    ds = 0.05                                   # m, between two points of the path
 
-    def _peaks(self, T):
-        _, _, v, a = sample_poly(min_snap(self.W, T), T, 0.02)
-        return np.linalg.norm(v, axis=1).max(), np.linalg.norm(a, axis=1).max()
+    def __init__(self, gates, v_max=3.0, a_max=1.5, approach=0.6):
+        self.v_max = v_max
+        self.a_max = a_max
+        self.points = [np.array(START)]
+        for x, y, z, yaw in gates:
+            centre = np.array([x, y, z])
+            forward = np.array([np.cos(yaw), np.sin(yaw), 0.0])
+            self.points += [centre - approach * forward, centre, centre + approach * forward]
+        self.points.append(np.array(START))
 
-    def _fit(self, T):
-        v, a = self._peaks(T)
-        return T * max(v / self.v_max, math.sqrt(a / self.a_max))
+        s = self.minimum_snap(self.best_durations()).sample_trajectory(self.dt)
+        self.p_ref = np.column_stack([s['x'], s['y'], s['z']])                  # one row every dt
+        self.v_ref = np.column_stack([s['vx'], s['vy'], s['vz']])
+        self.duration = (len(self.p_ref) - 1) * self.dt
 
-    def _optimise(self, T, iters=8):
-        best = T
-        for _ in range(iters):
+        # the same path, with one point every ds metres (P_arc in the paper)
+        steps = np.linalg.norm(np.diff(self.p_ref, axis=0), axis=1)
+        length = np.concatenate([[0.0], np.cumsum(steps)])                      # length of the path until each point
+        at = np.arange(0.0, length[-1], self.ds)
+        self.path = np.column_stack([np.interp(at, length, self.p_ref[:, axis]) for axis in range(3)])
+
+    def minimum_snap(self, durations):
+        """The trajectory of lab 3 through the points, with that duration for each segment, at rest at both ends."""
+        trajectory = TrajectoryGenerator()
+        times = np.concatenate([[0.0], np.cumsum(durations)])
+        for point, time in zip(self.points, times):
+            trajectory.add_waypoint(point, time)
+        for derivative in (1, 2, 3):                                            # velocity, acceleration and jerk
+            trajectory.add_waypoint_constraint(derivative, 0, [0, 0, 0])
+            trajectory.add_waypoint_constraint(derivative, len(times) - 1, [0, 0, 0])
+        trajectory.generate_trajectory(dict(trajectory_type='minimum_snap'))
+        return trajectory
+
+    def fit(self, durations):
+        """Multiplies all the durations by the same number, so that the trajectory reaches v_max or a_max but not more. The
+        path does not change."""
+        s = self.minimum_snap(durations).sample_trajectory(0.02)
+        speed = np.sqrt(s['vx']**2 + s['vy']**2 + s['vz']**2).max()
+        acceleration = np.sqrt(s['ax']**2 + s['ay']**2 + s['az']**2).max()
+        return durations * max(speed / self.v_max, np.sqrt(acceleration / self.a_max))
+
+    def best_durations(self):
+        """Makes one segment shorter or longer, fits all of them to the limits, and keeps the change if the race is shorter."""
+        distances = np.linalg.norm(np.diff(self.points, axis=0), axis=1)
+        best = np.maximum(distances / self.v_max, 0.2)
+        best[0] *= 2                                                            # the drone starts and ends at rest
+        best[-1] *= 2
+        best = self.fit(best)
+        improved = True
+        while improved:
             improved = False
-            for j in range(len(T)):
+            for i in range(len(best)):
                 for factor in (0.8, 1.25):
-                    cand = best.copy(); cand[j] *= factor
-                    cand = self._fit(cand)
-                    if cand.sum() < best.sum() - 1e-3:
-                        best, improved = cand, True
-            if not improved:
-                break
+                    trial = best.copy()
+                    trial[i] *= factor
+                    trial = self.fit(trial)
+                    if trial.sum() < best.sum() - 1e-3:
+                        best, improved = trial, True
         return best
 
-    def x_ref(self, t):
-        """Reference state [p_ref, v_ref] at the time t (at the end, the last one)."""
-        i = np.clip(np.rint(np.asarray(t) / self.dt).astype(int), 0, len(self.t) - 1)
+    def at(self, t):
+        """Reference state, p_ref and v_ref, at the time t. After the end, the last one."""
+        i = min(round(t / self.dt), len(self.p_ref) - 1)
         return self.p_ref[i], self.v_ref[i]
 
-    def project(self, p, i_theta, back=10, ahead=80):
-        """Progress of the point p: index in P_arc of the closest point of the path, searched from
-        i_theta - back to i_theta + ahead, and the distance to it."""
-        first, last = max(i_theta - back, 0), min(i_theta + ahead, len(self.P_arc) - 1)
-        dist = np.linalg.norm(self.P_arc[first:last + 1] - p, axis=1)
-        j = int(np.argmin(dist))
-        return first + j, float(dist[j])
+    def closest(self, p, first, ahead=80):
+        """Index of the point of the path that is closest to p, from the point `first` onwards."""
+        distances = np.linalg.norm(self.path[first:first + ahead] - p, axis=1)
+        return first + int(np.argmin(distances))

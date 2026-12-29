@@ -1,1 +1,0 @@
-/root/arob_ws/src/build/arob_basic_pkg/ament_cmake_core/arob_basic_pkgConfig-version.cmake

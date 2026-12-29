@@ -1,7 +1,0 @@
-[01m[K/root/arob_ws/src/rrt_global_planner/src/rrt_global_planner.cpp:[m[K In member function ‘[01m[Kbool rrt_global_planner::RRTPlanner::computeRRT(std::vector<int>, std::vector<int>, std::vector<std::vector<int> >&)[m[K’:
-[01m[K/root/arob_ws/src/rrt_global_planner/src/rrt_global_planner.cpp:211:25:[m[K [01;35m[Kwarning: [m[Knarrowing conversion of ‘[01m[Kx_rand[m[K’ from ‘[01m[Kfloat[m[K’ to ‘[01m[Kint[m[K’ [[01;35m[K-Wnarrowing[m[K]
-  211 |         tree.push_back({[01;35m[Kx_rand[m[K, y_rand, n});
-      |                         [01;35m[K^~~~~~[m[K
-[01m[K/root/arob_ws/src/rrt_global_planner/src/rrt_global_planner.cpp:211:33:[m[K [01;35m[Kwarning: [m[Knarrowing conversion of ‘[01m[Ky_rand[m[K’ from ‘[01m[Kfloat[m[K’ to ‘[01m[Kint[m[K’ [[01;35m[K-Wnarrowing[m[K]
-  211 |         tree.push_back({x_rand, [01;35m[Ky_rand[m[K, n});
-      |                                 [01;35m[K^~~~~~[m[K

@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
-"""Drone race with the MPPI that adds up J_gate, J_track and J_contour (comparacion/mppi_3j.py).
+"""The same race with the three costs of the paper added up: J = alpha_gate J_gate + alpha_track J_track + alpha_contour
+J_contour. It is a test of our own: the paper flies with one cost at a time, to compare them.
 
-It is the node of drone_race_mppi.py, with the same options, started with --cost 3j --M 512. The weights of
-the three costs are --alpha GATE TRACK CONTOUR (1, 0.0001 and 0.003 if they are not given):
+  python3 drone_race_mppi_3j.py                        with our weights
+  python3 drone_race_mppi_3j.py --alpha 1 0.001 0.01   with other weights
 
-  python3 drone_race_mppi_3j.py --gates /root/arob_ws/src/arob_lab_drones/data/gates.txt --alpha 1 0.0001 0.003
-"""
-import sys
-
+It uses 512 samples instead of 1024, because each iteration has to compute the three costs in less than 50 ms."""
 from drone_race_mppi import main
 
 if __name__ == '__main__':
-    sys.exit(main(['--cost', '3j', '--M', '512'] + sys.argv[1:]))
+    main(__doc__, cost='3j', M=512)

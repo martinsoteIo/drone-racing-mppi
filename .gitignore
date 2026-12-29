@@ -1,0 +1,7 @@
+__pycache__/
+# what colcon creates when somebody compiles the workspace
+build/
+install/
+log/
+# the races of each one; ours are in resultados/
+results/

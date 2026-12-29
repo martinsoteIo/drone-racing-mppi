@@ -1,12 +1,12 @@
 # Table II, gate progress
 
-Mean of the flights completed [min–max].
+Mean of the complete flights [min–max].
 
 | Track | | Reference time (s) | Waypoint distance (m) | Total flight time (s) | Flights completed |
 |---|---|---|---|---|---|
 | Circle | paper | 7.29 | 0.429 | 7.47 | |
-| | ours | 7.45 | 0.422 [0.373–0.501] | 7.77 [7.50–8.04] | 10 of 10 |
+| | ours | 7.45 | 0.411 [0.282–0.495] | 7.81 [7.50–8.73] | 10 of 10 |
 | Figure-8 | paper | 10.72 | 0.380 | 11.16 | |
-| | ours | 10.63 | 0.416 [0.372–0.473] | 11.60 [10.86–12.66] | 10 of 10 |
+| | ours | 10.63 | 0.436 [0.409–0.470] | 11.39 [10.89–12.06] | 10 of 10 |
 | Split-S | paper | 16.52 | 0.527 | 17.16 | |
-| | ours | 16.35 | 0.466 [0.433–0.511] | 20.08 [19.23–21.75] | 10 of 10 |
+| | ours | 16.35 | 0.471 [0.406–0.509] | 19.56 [18.63–20.46] | 10 of 10 |

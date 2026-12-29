@@ -1,34 +1,35 @@
-"""Contouring control inside the same MPPI, to compare it with gate progress."""
+"""class Contour: the contouring cost of the paper, J_contour (Eq. 9), to compare gate progress with it."""
 import numpy as np
 
-from mppi_core.mppi import MPPI
 
+class Contour:
+    """Squared distance to the reference path, minus a reward for advancing along it. q_c is the weight of the distance (the
+    contouring error e_c) and mu the reward per metre. The path is a list of points, one every ds metres, and theta, how far
+    along it the drone is, is the index of the closest one."""
 
-class MPPIContour(MPPI):
-    """Notation of the paper: P_arc is the path of the reference, theta the progress along it (arc
-    length), e_c the contouring error, q_c its weight and mu the reward for progress. window (ours) is
-    how many points of the path ahead are searched at each step."""
-    def __init__(self, track, ref, q_c=20.0, mu=64.0, window=12, **options):
-        super().__init__(track, **options)
-        self.ref, self.q_c, self.mu, self.window = ref, q_c, mu, window
-        self.i_theta = 0                 # progress theta of the drone, as an index of P_arc
+    def __init__(self, reference, q_c=20.0, mu=64.0, ahead=12):
+        self.reference = reference
+        self.q_c = q_c
+        self.mu = mu
+        self.ahead = ahead                                          # how many points ahead are searched in each step
+        self.theta_drone = 0
 
-    def i_start(self, p_0, i_gate):
-        """The rollouts start from the progress of the drone along the path."""
-        self.i_theta = max(self.i_theta, self.ref.project(p_0, self.i_theta)[0])
-        return self.i_theta
+    def start(self, x_0, i_gate, ready, M):
+        """All the rollouts start from the point of the path where the drone is."""
+        self.theta_drone = max(self.theta_drone, self.reference.closest(x_0[0:3], self.theta_drone))
+        self.theta = np.full(M, self.theta_drone)
 
-    def J_contour(self, p_k, p_k1, v_k1, t_k1, i_theta):
-        """Contouring, Eq. 9: squared distance e_c to the path, minus mu for each metre of progress. The
-        progress theta is the closest point of the path among the next `window` ones, so there is no
-        lag error e_l, and v_theta * Delta_t is the advance Delta_theta."""
-        ahead = np.minimum(i_theta[:, None] + np.arange(self.window), len(self.ref.P_arc) - 1)
-        dist2 = np.sum((self.ref.P_arc[ahead] - p_k1[:, None]) ** 2, axis=2)
-        closest = np.argmin(dist2, axis=1)
-        sample = np.arange(self.M)
-        e_c2 = dist2[sample, closest]
-        i_theta_k1 = ahead[sample, closest]
-        Delta_theta = (i_theta_k1 - i_theta) * self.ref.ds
-        return self.q_c * e_c2 - self.mu * Delta_theta, i_theta_k1
-
-    step_cost = J_contour
+    def J(self, x_k, x_k1, t_k1):
+        """Cost of one step, for all the rollouts."""
+        p_k1 = x_k1[:, 0:3]
+        path = self.reference.path
+        closest = self.theta
+        distance2 = np.sum((p_k1 - path[closest])**2, axis=1)
+        for j in range(1, self.ahead):                              # is any of the next points closer?
+            candidate = np.minimum(self.theta + j, len(path) - 1)
+            candidate2 = np.sum((p_k1 - path[candidate])**2, axis=1)
+            closest = np.where(candidate2 < distance2, candidate, closest)
+            distance2 = np.minimum(candidate2, distance2)
+        advance = (closest - self.theta) * self.reference.ds
+        self.theta = closest
+        return self.q_c * distance2 - self.mu * advance

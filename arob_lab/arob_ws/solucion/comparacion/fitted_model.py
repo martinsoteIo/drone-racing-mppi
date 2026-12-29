@@ -1,26 +1,20 @@
-"""The first model of the drone, fitted to the logs of Gazebo with identify.py. It flew the races of 17-18 December
-2026 (--model fitted), and it is here to compare it with the one of mppi_core/model.py."""
+"""class FittedModel: our first model of the drone, fitted to what it did in Gazebo. Experiment E9 compares it with LabModel."""
 import numpy as np
 
-
-def step_model(p_k, v_k, u_k, Delta_t, tau, a_max):
-    """Point mass whose velocity follows the command with a first-order lag (time constant tau, not
-    the torque of the paper) and an acceleration limit: the response of the speed controller."""
-    a_k = (u_k - v_k) / tau
-    norm = np.linalg.norm(a_k, axis=-1, keepdims=True)
-    a_k = a_k * np.minimum(1.0, a_max / np.maximum(norm, 1e-9))
-    v_k1 = v_k + a_k * Delta_t
-    p_k1 = p_k + v_k1 * Delta_t
-    return p_k1, v_k1
+from lab.lab_model import LabModel
 
 
-class FittedModel:
-    """x = [p, v], without the tilt of the drone or the delay of the command."""
-    delay = 0.0
+class FittedModel(LabModel):
+    """The velocity goes to the command with a time constant tau and a limit of acceleration, the same in every direction.
+    It does not know that the drone has to tilt."""
+    tau = 1.0                               # s
+    a_max = 1.5                             # m/s2
 
-    def __init__(self, tau=1.0, a_max=1.5):
-        self.tau, self.a_max = tau, a_max
-
-    def step(self, p_k, v_k, a_k, u_k, Delta_t):
-        p_k1, v_k1 = step_model(p_k, v_k, u_k, Delta_t, self.tau, self.a_max)
-        return p_k1, v_k1, a_k
+    def step(self, x_k, u_k, Delta_t):
+        p_k, v_k, a_k = np.split(x_k, 3, axis=-1)
+        a_k1 = (u_k - v_k) / self.tau
+        size = np.linalg.norm(a_k1, axis=-1, keepdims=True)
+        a_k1 = a_k1 * np.minimum(1.0, self.a_max / np.maximum(size, 1e-9))
+        v_k1 = v_k + a_k1 * Delta_t
+        p_k1 = p_k + v_k1 * Delta_t
+        return np.concatenate([p_k1, v_k1, a_k1], axis=-1)

@@ -1,46 +1,60 @@
-"""Geometry of the gates: where they are and whether the drone crosses them."""
+"""class Track: where the gates are, and when the drone crosses them. This is the rule of the race: the referee (lab/race.py)
+and the rollouts of the MPPI use the same one."""
 import numpy as np
 
-from .gates import START
+
+def dot(a, b):
+    """Scalar product of a and b or, if they have several rows, of each row of a and the same row of b."""
+    return np.sum(a * b, axis=-1)
 
 
 class Track:
-    """The gates of the circuit, W in the paper: one row per gate, (x, y, z, yaw). Gate i has its centre
-    at p_gate[i] and is crossed in the direction n[i], through a square opening of side 2*half (1.5 m
-    in the lab). margin shrinks the opening for the cost of the MPPI only."""
-    def __init__(self, W, p_finish=START, half=0.75, margin=0.2):
-        W = np.asarray(W, float)
-        yaw = W[:, 3]
-        zero = np.zeros(len(W))
-        self.p_gate = W[:, :3].copy()
-        self.n = np.stack([np.cos(yaw), np.sin(yaw), zero], axis=1)           # crossing direction
-        self.lateral = np.stack([-np.sin(yaw), np.cos(yaw), zero], axis=1)    # horizontal axis of the frame
-        self.N = len(W)
-        self.p_finish = np.asarray(p_finish, float)
-        self.half, self.half_safe = half, half - margin
+    """gates      one row per gate: x, y, z of its centre (m) and yaw, the direction in which it is crossed (rad)
+    p_finish   where the race ends after the last gate
+    half       half the side of the opening (m)
+    margin     the rollouts have to pass at least this far from the frame (m)
+    drone      half the width of the drone (m): the whole drone has to be behind a gate before it crosses it. Without this,
+               a drone that comes from the other side can touch the plane of the gate and go back, and the gate would count"""
 
-    def cross(self, i_gate, p_k, p_k1, half=None):
-        """Does the drone cross the gate i_gate when it moves from p_k to p_{k+1}? One row per rollout.
-        Returns: passed (through the opening), outside (through the plane of the gate, but outside
-        the opening) and the distance from the crossing point to the centre of the gate."""
-        half = self.half_safe if half is None else half
-        gates_left = i_gate < self.N
-        i = np.minimum(i_gate, self.N - 1)
-        p_gate, n = self.p_gate[i], self.n[i]
-        d_k = np.sum((p_k - p_gate) * n, axis=1)             # signed distance to the plane of the gate:
-        d_k1 = np.sum((p_k1 - p_gate) * n, axis=1)           # negative in front of it, positive behind
-        crossed = gates_left & (d_k < 0) & (d_k1 >= 0)       # in front at k and behind at k+1
-        s = -d_k / np.maximum(d_k1 - d_k, 1e-9)              # where the segment meets the plane (0 to 1)
-        r = p_k + s[:, None] * (p_k1 - p_k) - p_gate         # crossing point, seen from the centre
-        y = np.sum(r * self.lateral[i], axis=1)
-        z = r[:, 2]
+    def __init__(self, gates, p_finish, half, margin=0.0, drone=0.0):
+        gates = np.array(gates, float)
+        yaw, zero = gates[:, 3], np.zeros(len(gates))
+        forward = np.column_stack([np.cos(yaw), np.sin(yaw), zero])         # direction in which each gate is crossed
+        side = np.column_stack([-np.sin(yaw), np.cos(yaw), zero])           # horizontal axis of its frame
+        self.N = len(gates)
+        # The last row is the finish. It is only a point, without direction, so nobody "crosses" it
+        self.p_gate = np.vstack([gates[:, 0:3], p_finish])
+        self.forward = np.vstack([forward, np.zeros(3)])
+        self.side = np.vstack([side, np.zeros(3)])
+        self.half = half
+        self.half_safe = half - margin
+        self.drone = drone
+
+    def target(self, i_gate, ready):
+        """Where to go: the centre of the gate i_gate or, if the drone is not ready to cross it, a point behind it."""
+        behind = self.p_gate[i_gate] - 2 * self.drone * self.forward[i_gate]
+        return np.where(np.reshape(ready, (-1, 1)), self.p_gate[i_gate], behind)
+
+    def cross(self, i_gate, ready, p_k, p_k1, half):
+        """What happens when the drone goes from p_k to p_k1, heading for the gate i_gate. For one drone or for many, one per
+        row. ready: has the drone already been behind this gate, so that it can cross it? Returns
+
+          passed     it crosses the gate through the opening
+          missed     it passes by outside the opening
+          distance   from the crossing point to the centre of the gate
+          ready      the new value: after passing, it still has to get behind the next gate"""
+        from_k = p_k - self.p_gate[i_gate]                                  # both positions, seen from the centre
+        from_k1 = p_k1 - self.p_gate[i_gate]
+        d_k = dot(from_k, self.forward[i_gate])                             # distance to the plane of the gate:
+        d_k1 = dot(from_k1, self.forward[i_gate])                           # negative behind it, positive after crossing it
+        ready = ready | (d_k <= -self.drone)
+        crosses = ready & (d_k < 0) & (d_k1 >= 0)
+
+        s = -d_k / np.maximum(d_k1 - d_k, 1e-9)                             # part of the way (0 to 1) where the plane is
+        y_k, y_k1 = dot(from_k, self.side[i_gate]), dot(from_k1, self.side[i_gate])
+        z_k, z_k1 = from_k[..., 2], from_k1[..., 2]
+        y = y_k + s * (y_k1 - y_k)                                          # crossing point, seen from the centre
+        z = z_k + s * (z_k1 - z_k)
         inside = (np.abs(y) <= half) & (np.abs(z) <= half)
-        return crossed & inside, crossed & ~inside, np.hypot(y, z)
-
-    def target(self, i_gate):
-        """p_gate of each rollout: the gate it is heading for, or the finish after the last one."""
-        i = np.minimum(i_gate, self.N - 1)
-        return np.where((i_gate < self.N)[:, None], self.p_gate[i], self.p_finish)
-
-    def move_gate(self, i, offset):
-        self.p_gate[i] = self.p_gate[i] + np.asarray(offset, float)
+        passed = crosses & inside
+        return passed, crosses & ~inside, np.hypot(y, z), ready & ~passed
