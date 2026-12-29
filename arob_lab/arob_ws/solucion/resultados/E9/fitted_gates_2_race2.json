@@ -1,0 +1,67 @@
+{
+ "complete": true,
+ "lap_time": 16.752,
+ "gates": 5,
+ "n_gates": 5,
+ "missed": 0,
+ "error_mean": 0.221,
+ "error_max": 0.309,
+ "speed_max": 2.17,
+ "ms_median": 16.9,
+ "ms_p95": 25.0,
+ "late": 0.0,
+ "crossings": [
+  [
+   1,
+   1.792,
+   0.158
+  ],
+  [
+   2,
+   4.576,
+   0.309
+  ],
+  [
+   3,
+   6.58,
+   0.207
+  ],
+  [
+   4,
+   9.196,
+   0.2
+  ],
+  [
+   5,
+   15.028,
+   0.23
+  ]
+ ],
+ "misses": [],
+ "options": {
+  "gates": "gates_2.txt",
+  "cost": "progress",
+  "M": 1024,
+  "K": 20,
+  "lambda_": 0.5,
+  "sigma": 1.2,
+  "margin": 0.4,
+  "seed": 2,
+  "model": "fitted",
+  "ref_amax": 1.5,
+  "mu": 64.0,
+  "alpha": [
+   1.0,
+   0.0001,
+   0.003
+  ],
+  "move_gate": 0,
+  "move_by": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "move_at": 1.0,
+  "time_limit": 60.0
+ }
+}

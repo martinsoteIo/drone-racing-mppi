@@ -602,15 +602,15 @@ def main(args=None):
                         help="Run without connecting to the drone (for trajectory testing only).")
     parser.add_argument("--vel-control", action="store_true",
                         help="Use velocity control mode instead of position control.")
+    parser.add_argument("--gates", default='/root/arob_ws/src/arob_lab_drones/data/gates.txt',
+                        help="Gates file (gates.txt or gates_2.txt, with its path).")
     cli_args, _ = parser.parse_known_args()
     
     node = DroneRaceNode()
     print('Drone Race Node launched')
 
     # Reading the gates
-    path = '/root/arob_ws/src/arob_lab_drones/data/gates.txt'
-    #path = '/root/arob_ws/src/arob_lab_drones/data/gates_2.txt'
-    filepath = os.path.expanduser(path)
+    filepath = os.path.expanduser(cli_args.gates)
     filepath = os.path.abspath(filepath)
     success = node.read_gates(filepath)
     if success:
@@ -640,9 +640,13 @@ def main(args=None):
         print("Running in --no-drone mode: skipping Aerostack drone interface.")
         
     
-    rclpy.spin(node)
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
     node.destroy_node()
-    rclpy.shutdown()
+    if rclpy.ok():
+        rclpy.shutdown()
 
 if __name__ == '__main__':
     main()
